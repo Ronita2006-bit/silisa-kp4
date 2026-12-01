@@ -1,39 +1,342 @@
-/* Tema hijau SiLiSa, dimuat setelah style.css */
-:root {
-    --accent: #2a8553;
-    --accent-soft: #e3f3ea;
-    --paper: #f3f7f4;
-    --rail: #10231a;
-    --rail-text: #d4e6da;
-}
-:root.dark {
-    --ink: #e8f1ea;
-    --muted: #9db5a4;
-    --paper: #0e1712;
-    --surface: #14221a;
-    --line: #22392b;
-    --accent: #5fbf86;
-    --accent-soft: #1b3a2a;
-    --rail: #0a1510;
-    --rail-text: #d4e6da;
-}
-.rail nav a[aria-current],
-.dark .rail nav a[aria-current] {
-    box-shadow: inset 3px 0 0 #5fbf86;
-}
-.dark .button.primary { color: #0b1a11; }
 
-/* ---------- Halaman Catat limbah ---------- */
+/* =====================================================
+   SILISA - SISTEM INFORMASI LIMBAH SAWIT
+   TEMA COKELAT, KREM, HIJAU DAN ORANYE
+   ===================================================== */
+
+
+/* =====================================================
+   1. PENGATURAN WARNA
+   ===================================================== */
+
+:root {
+    --accent: #98602f;
+    --accent-soft: #f5e8d5;
+
+    --paper: #f8f3ea;
+    --surface: #fffdf9;
+
+    --ink: #352316;
+    --muted: #89745f;
+    --line: #eadfce;
+
+    --rail: #24160d;
+    --rail-text: #f5e9d8;
+
+    --danger: #d64533;
+}
+
+:root.dark {
+    --ink: #f1e6d7;
+    --muted: #c0ae99;
+
+    --paper: #18120e;
+    --surface: #261b14;
+    --line: #493729;
+
+    --accent: #d9a66e;
+    --accent-soft: #49301e;
+
+    --rail: #160e09;
+    --rail-text: #f5e9d8;
+}
+
+
+/* =====================================================
+   2. LAYOUT UTAMA
+   ===================================================== */
+
+.shell {
+    display: block !important;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.content {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.main {
+    width: 100%;
+    min-height: 70vh;
+    padding: 25px 30px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+
+/* =====================================================
+   3. NAVBAR HORIZONTAL
+   ===================================================== */
+
+.silisa-navbar {
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: #24160d;
+    color: #f5e9d8;
+
+    position: relative;
+    z-index: 100;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+
+/* Logo SiLiSa */
+
+.silisa-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+
+    color: #fff0dc !important;
+    text-decoration: none !important;
+}
+
+.silisa-brand img {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+.silisa-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.silisa-brand strong {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.1;
+    color: #fff0dc;
+}
+
+.silisa-brand span {
+    font-size: 11px;
+    color: #d7c2a9;
+}
+
+
+/* Menu navigasi */
+
+.silisa-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+    flex: 1;
+}
+
+.silisa-menu a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 15px;
+
+    border-radius: 13px;
+
+    color: #f0e2d0 !important;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    transition: all .2s ease;
+}
+
+.silisa-menu a svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.silisa-menu a:hover {
+    background: rgba(255,255,255,.10);
+    color: #fff !important;
+}
+
+.silisa-menu a[aria-current="page"] {
+    background: #593719;
+    color: #ffe0b2 !important;
+    box-shadow: inset 0 -3px 0 #c88a4b;
+}
+
+
+/* =====================================================
+   4. BAGIAN KANAN NAVBAR
+   ===================================================== */
+
+.silisa-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+
+/* Tombol dark mode */
+
+.silisa-navbar-right #theme {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+
+    background: #49301e;
+    color: #fff0dc;
+
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.silisa-navbar-right #theme:hover {
+    background: #684326;
+}
+
+
+/* Profil pengguna */
+
+.silisa-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.silisa-user .avatar {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #f5e8d5;
+    color: #51341d;
+
+    font-weight: 700;
+}
+
+.silisa-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.silisa-user strong {
+    font-size: 13px;
+    color: #fff0dc;
+}
+
+.silisa-user small {
+    color: #c5ae94;
+    font-size: 11px;
+}
+
+
+/* Tombol keluar */
+
+.silisa-logout {
+    padding: 9px 15px;
+
+    border: 1px solid #795332;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #f5e9d8;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.silisa-logout:hover {
+    background: #593719;
+    color: #fff;
+}
+
+
+/* =====================================================
+   5. HEADER KONTEN
+   ===================================================== */
+
+.topbar {
+    margin: 0 30px;
+    padding: 18px 0;
+
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.trail {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.trail span {
+    margin: 0 5px;
+}
+
+
+/* =====================================================
+   6. FOOTER
+   ===================================================== */
+
+.footer {
+    padding: 18px 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer a {
+    color: var(--accent);
+}
+
+
+/* =====================================================
+   7. HALAMAN CATAT LIMBAH
+   ===================================================== */
+
 .sl-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: var(--radius, 16px);
+
     padding: 1.25rem;
     margin-bottom: 1.25rem;
+
     max-width: 960px;
 }
-.sl-card h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
-.sl-hint { color: var(--muted); font-size: .9rem; margin: -.25rem 0 1rem; }
+
+.sl-card h2 {
+    font-size: 1.15rem;
+    margin: 0 0 .75rem;
+}
+
+.sl-hint {
+    color: var(--muted);
+    font-size: .9rem;
+    margin: -.25rem 0 1rem;
+}
 
 .sl-grid {
     display: grid;
@@ -41,7 +344,11 @@
     grid-template-columns: repeat(3, 1fr);
     margin-bottom: 1rem;
 }
-.sl-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.sl-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
 .sl-grid label {
     display: block;
     font-size: .85rem;
@@ -49,22 +356,30 @@
     margin-bottom: .35rem;
     color: var(--ink);
 }
+
 .sl-grid input,
 .sl-grid select {
     width: 100%;
     padding: .6rem .75rem;
+
     border: 1px solid var(--line);
     border-radius: 10px;
+
     background: var(--surface);
     color: var(--ink);
+
     font: inherit;
 }
+
 .sl-grid input:focus,
 .sl-grid select:focus {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
 }
-.sl-card .table-scroll { margin-top: 1.5rem; }
+
+.sl-card .table-scroll {
+    margin-top: 1.5rem;
+}
 
 .sl-chip {
     display: inline-block;
@@ -73,171 +388,480 @@
     font-size: .8rem;
     font-weight: 600;
 }
-.sl-ok   { background: var(--accent-soft); color: var(--accent); }
-.sl-warn { background: #e8624f; color: #fff; }
 
-@media (max-width: 720px) {
-    .sl-grid, .sl-grid-2 { grid-template-columns: 1fr; }
+.sl-ok {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
-/* ---------- Halaman Penjualan keluar ---------- */
-.sl-grid-4 { grid-template-columns: repeat(4, 1fr); }
-.sl-card .table-scroll { margin-top: 0; }
-
-@media (max-width: 900px) {
-    .sl-grid-4 { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 720px) {
-    .sl-grid-4 { grid-template-columns: 1fr; }
+.sl-warn {
+    background: #e8624f;
+    color: #fff;
 }
 
-/* ---------- Halaman Stok ---------- */
+
+/* =====================================================
+   8. HALAMAN PENJUALAN KELUAR
+   ===================================================== */
+
+.sl-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.sl-card .table-scroll {
+    margin-top: 0;
+}
+
+
+/* =====================================================
+   9. HALAMAN STOK
+   ===================================================== */
+
 .sl-bar {
     width: 150px;
     height: 8px;
+
     background: var(--line);
     border-radius: 999px;
     overflow: hidden;
 }
+
 .sl-bar-fill {
     display: block;
     height: 100%;
+
     background: var(--accent);
     border-radius: 999px;
 }
-.sl-bar-fill.sl-bar-amber { background: #f2b934; }
-.sl-amber { background: #f2b934; color: #2b2000; }
 
-/* ---------- Pesan sukses dan error ---------- */
+.sl-bar-fill.sl-bar-amber {
+    background: #f2b934;
+}
+
+.sl-amber {
+    background: #f2b934;
+    color: #2b2000;
+}
+
+
+/* =====================================================
+   10. PESAN SUKSES DAN ERROR
+   ===================================================== */
+
 .sl-alert {
     max-width: 960px;
+
     padding: .75rem 1rem;
     border-radius: 10px;
+
     margin-bottom: 1.25rem;
     font-size: .95rem;
 }
-.sl-alert-ok   { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-.sl-alert-warn { background: #fff4d6; color: #5c4300; border: 1px solid #f2b934; }
-.sl-error { color: var(--danger); font-size: .8rem; margin: .3rem 0 0; }
-:root.dark .sl-error { color: #f08a8a; }
-:root.dark .sl-alert-warn { background: #3a2f10; color: #f2d58a; }
 
-/* ===== DASHBOARD MANAJER (tambahkan di paling bawah silisa.css) ===== */
+.sl-alert-ok {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
 
-/* Banner peringatan */
+.sl-alert-warn {
+    background: #fff4d6;
+    color: #5c4300;
+    border: 1px solid #f2b934;
+}
+
+.sl-error {
+    color: var(--danger);
+    font-size: .8rem;
+    margin: .3rem 0 0;
+}
+
+
+/* =====================================================
+   11. DASHBOARD MANAJER
+   ===================================================== */
+
 .mj-alert {
     border-radius: 12px;
     padding: .75rem 1rem;
     margin-bottom: .75rem;
     font-size: .92rem;
 }
-.mj-alert--warn   { background: #fff3cd; color: #5c4300; border: 1px solid #f0d37a; }
-.mj-alert--danger { background: #fde4e1; color: #7a1f14; border: 1px solid #f1aaa1; }
+
+.mj-alert--warn {
+    background: #fff3cd;
+    color: #5c4300;
+    border: 1px solid #f0d37a;
+}
+
+.mj-alert--danger {
+    background: #fde4e1;
+    color: #7a1f14;
+    border: 1px solid #f1aaa1;
+}
 
 .mj-bar {
     height: 6px;
     border-radius: 99px;
-    background: rgba(0, 0, 0, .1);
+    background: rgba(0,0,0,.1);
     margin-top: .6rem;
     overflow: hidden;
 }
-.mj-bar span { display: block; height: 100%; border-radius: 99px; }
-.mj-alert--warn   .mj-bar span { background: #e0a100; }
-.mj-alert--danger .mj-bar span { background: #d64533; }
+
+.mj-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+}
+
+.mj-alert--warn .mj-bar span {
+    background: #e0a100;
+}
+
+.mj-alert--danger .mj-bar span {
+    background: #d64533;
+}
+
 
 /* Kartu ringkasan */
+
 .mj-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
     margin: 1.25rem 0 1.5rem;
 }
-.mj-card { padding: 1.25rem; }
+
+.mj-card {
+    padding: 1.25rem;
+}
+
 .mj-value {
     font-size: 1.9rem;
     font-weight: 700;
     line-height: 1.2;
-    color: #1f5c3d;
+    color: #80512c;
 }
-.mj-label { margin-top: .35rem; font-size: .9rem; opacity: .75; }
 
-/* Mode gelap */
-.dark .mj-alert--warn   { background: #3d3208; color: #f5df9a; border-color: #6b5810; }
-.dark .mj-alert--danger { background: #44201c; color: #f6c3bc; border-color: #7a3a33; }
-.dark .mj-bar { background: rgba(255, 255, 255, .15); }
-.dark .mj-value { color: #7fd1a0; }
+.mj-label {
+    margin-top: .35rem;
+    font-size: .9rem;
+    opacity: .75;
+}
 
-/* ===== HALAMAN STOK MANAJER (tambahkan di paling bawah silisa.css) ===== */
 
-/* Bar kapasitas */
+/* =====================================================
+   12. HALAMAN STOK MANAJER
+   ===================================================== */
+
 .mj-meter {
     width: 140px;
     height: 8px;
+
     border-radius: 99px;
     background: #d8e2db;
     overflow: hidden;
 }
-.mj-meter span { display: block; height: 100%; border-radius: 99px; }
-.mj-meter--ok span     { background: #1f5c3d; }
-.mj-meter--warn span   { background: #e0a100; }
-.mj-meter--danger span { background: #d64533; }
-.mj-meter-note { margin-top: .3rem; font-size: .75rem; opacity: .7; }
+
+.mj-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+}
+
+.mj-meter--ok span {
+    background: #1f5c3d;
+}
+
+.mj-meter--warn span {
+    background: #e0a100;
+}
+
+.mj-meter--danger span {
+    background: #d64533;
+}
+
+.mj-meter-note {
+    margin-top: .3rem;
+    font-size: .75rem;
+    opacity: .7;
+}
+
 
 /* Badge status */
+
 .mj-badge {
     display: inline-block;
     padding: .15rem .7rem;
+
     border-radius: 99px;
     font-size: .8rem;
     font-weight: 500;
     white-space: nowrap;
 }
-.mj-badge--ok     { background: #dcebe1; color: #1f5c3d; }
-.mj-badge--warn   { background: #e0a100; color: #2b2000; }
-.mj-badge--danger { background: #d64533; color: #fff; }
 
-/* Mode gelap */
-.dark .mj-meter { background: rgba(255, 255, 255, .15); }
-.dark .mj-meter--ok span { background: #7fd1a0; }
-.dark .mj-badge--ok { background: #1d3a2a; color: #a9e3c0; }
+.mj-badge--ok {
+    background: #dcebe1;
+    color: #1f5c3d;
+}
 
-/* ===== HALAMAN LAPORAN MANAJER (tambahkan di paling bawah silisa.css) ===== */
+.mj-badge--warn {
+    background: #e0a100;
+    color: #2b2000;
+}
 
-/* Baris total */
+.mj-badge--danger {
+    background: #d64533;
+    color: #fff;
+}
+
+
+/* =====================================================
+   13. HALAMAN LAPORAN MANAJER
+   ===================================================== */
+
 .mj-total th,
-.mj-total td { font-weight: 700; border-top: 2px solid rgba(0, 0, 0, .15); }
+.mj-total td {
+    font-weight: 700;
+    border-top: 2px solid rgba(0,0,0,.15);
+}
 
-/* Tombol ekspor */
 .mj-actions {
     display: flex;
     flex-wrap: wrap;
     gap: .6rem;
     padding: 1.1rem 1.25rem 1.25rem;
 }
+
 .mj-btn {
     display: inline-block;
+
     padding: .55rem 1.2rem;
+
     border-radius: 10px;
-    border: 1.5px solid #1f5c3d;
+    border: 1.5px solid #795332;
+
     font: inherit;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 }
-.mj-btn--solid   { background: #1f5c3d; color: #fff; }
-.mj-btn--outline { background: transparent; color: #1f5c3d; }
-.mj-btn:hover    { opacity: .88; }
 
-/* Mode gelap */
-.dark .mj-total th,
-.dark .mj-total td { border-top-color: rgba(255, 255, 255, .25); }
-.dark .mj-btn { border-color: #7fd1a0; }
-.dark .mj-btn--solid   { background: #7fd1a0; color: #10241a; }
-.dark .mj-btn--outline { color: #7fd1a0; }
+.mj-btn--solid {
+    background: #795332;
+    color: #fff;
+}
 
-/* Cetak / simpan PDF: sembunyikan sidebar, header, footer, tombol */
+.mj-btn--outline {
+    background: transparent;
+    color: #795332;
+}
+
+.mj-btn:hover {
+    opacity: .88;
+}
+
+
+/* =====================================================
+   14. MODE GELAP
+   ===================================================== */
+
+:root.dark .sl-error {
+    color: #f08a8a;
+}
+
+:root.dark .sl-alert-warn {
+    background: #3a2f10;
+    color: #f2d58a;
+}
+
+:root.dark .mj-alert--warn {
+    background: #3d3208;
+    color: #f5df9a;
+    border-color: #6b5810;
+}
+
+:root.dark .mj-alert--danger {
+    background: #44201c;
+    color: #f6c3bc;
+    border-color: #7a3a33;
+}
+
+:root.dark .mj-bar {
+    background: rgba(255,255,255,.15);
+}
+
+:root.dark .mj-value {
+    color: #d9a66e;
+}
+
+:root.dark .mj-meter {
+    background: rgba(255,255,255,.15);
+}
+
+:root.dark .mj-meter--ok span {
+    background: #7fd1a0;
+}
+
+:root.dark .mj-badge--ok {
+    background: #1d3a2a;
+    color: #a9e3c0;
+}
+
+:root.dark .mj-total th,
+:root.dark .mj-total td {
+    border-top-color: rgba(255,255,255,.25);
+}
+
+:root.dark .mj-btn {
+    border-color: #d9a66e;
+}
+
+:root.dark .mj-btn--solid {
+    background: #d9a66e;
+    color: #24160d;
+}
+
+:root.dark .mj-btn--outline {
+    color: #d9a66e;
+}
+
+
+/* =====================================================
+   15. RESPONSIVE TABLET
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .silisa-navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .silisa-menu {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .silisa-navbar-right {
+        margin-left: auto;
+    }
+}
+
+
+/* =====================================================
+   16. RESPONSIVE HP
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    .sl-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+
+    .sl-grid,
+    .sl-grid-2,
+    .sl-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .mj-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .silisa-navbar {
+        padding: 14px;
+    }
+
+    .silisa-brand img {
+        height: 42px;
+    }
+
+    .silisa-brand strong {
+        font-size: 22px;
+    }
+
+    .silisa-brand span {
+        font-size: 10px;
+    }
+
+    .silisa-navbar-right {
+        gap: 8px;
+    }
+
+    .silisa-user-info {
+        display: none;
+    }
+
+    .silisa-menu {
+        order: 3;
+        flex-basis: 100%;
+
+        display: flex;
+        flex-wrap: nowrap;
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .silisa-menu a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .silisa-menu a svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .main {
+        padding: 18px 14px;
+    }
+
+    .topbar {
+        margin: 0 14px;
+    }
+
+    .footer {
+        padding: 15px;
+    }
+}
+
+
+/* =====================================================
+   17. CETAK LAPORAN
+   ===================================================== */
+
 @media print {
-    .rail, .topbar, .footer, .skip-link, .mj-actions { display: none !important; }
-    .shell { display: block !important; }
-    .content, .main { margin: 0 !important; padding: 0 !important; }
+
+    .silisa-navbar,
+    .rail,
+    .topbar,
+    .footer,
+    .skip-link,
+    .mj-actions {
+        display: none !important;
+    }
+
+    .shell {
+        display: block !important;
+    }
+
+    .content,
+    .main {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
 }

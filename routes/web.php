@@ -48,3 +48,15 @@ Route::get('/laporan/export-excel', [LaporanController::class, 'exportExcel'])->
             ->parameters(['jenis-limbah' => 'jenisLimbah']);
     });
 });
+
+// Tempel di BAGIAN PALING BAWAH routes/web.php (jangan hapus isi lama)
+
+Route::middleware(['auth', \App\Http\Middleware\PastikanAdmin::class])
+    ->prefix('admin/kelola-akun')
+    ->name('admin.kelola-akun.')
+    ->group(function () {
+        Route::get('/', [\App\Http\Controllers\KelolaAkunController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\KelolaAkunController::class, 'store'])->name('store');
+        Route::patch('/{user}/status', [\App\Http\Controllers\KelolaAkunController::class, 'ubahStatus'])->name('status');
+    });
+

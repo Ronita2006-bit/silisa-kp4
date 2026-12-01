@@ -35,6 +35,11 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        // Admin selalu diarahkan ke halaman Kelola akun
+        if (Auth::user()->peran === 'admin') {
+            return redirect()->route('admin.kelola-akun.index');
+        }
+
         $tujuan = Auth::user()->peran === 'operator'
             ? route('catat-limbah')
             : '/';
