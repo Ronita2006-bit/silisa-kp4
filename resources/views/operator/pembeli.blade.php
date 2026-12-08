@@ -5,20 +5,9 @@
 
 @section('content')
 @php
-    // Data contoh. Di langkah database diambil dari tabel pembeli.
-    $pembeli = [
-        ['nama' => 'CV Kompos Riau',     'kontak' => '0812-0000-1111'],
-        ['nama' => 'Tani Makmur',        'kontak' => '0813-0000-2222'],
-        ['nama' => 'PT Energi Biomassa', 'kontak' => '0821-0000-3333'],
-    ];
-
-    // Riwayat penjualan contoh (sama dengan halaman Penjualan keluar).
-    $penjualan = [
-        ['tgl' => '2026-11-11', 'jenis' => 'Serat',         'pembeli' => 'PT Energi Biomassa', 'ton' => 100, 'harga' => 250000],
-        ['tgl' => '2026-11-10', 'jenis' => 'Cangkang',      'pembeli' => 'PT Energi Biomassa', 'ton' => 40,  'harga' => 600000],
-        ['tgl' => '2026-11-11', 'jenis' => 'Tandan kosong', 'pembeli' => 'Tani Makmur',        'ton' => 60,  'harga' => 150000],
-        ['tgl' => '2026-11-09', 'jenis' => 'Tandan kosong', 'pembeli' => 'CV Kompos Riau',     'ton' => 60,  'harga' => 150000],
-    ];
+    // $pembeli datang dari PembeliController (tabel pembeli).
+    // Penjualan belum punya tabel, jadi sementara kosong.
+    $penjualan = [];
 
     $rp = fn ($angka) => 'Rp ' . number_format($angka, 0, ',', '.');
     $inisial = fn ($nama) => collect(explode(' ', $nama))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
@@ -43,25 +32,21 @@
     $terbaru = $jual->sortByDesc('tgl')->take(4)->values();
 @endphp
 
-<style>
-    .byr-avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; color: #fff; background: var(--w, #c48a52); }
-    .byr-rank { display: grid; gap: 18px; margin-top: 18px; }
-    .byr-rank .baris { display: grid; grid-template-columns: 38px 1fr auto; gap: 14px; align-items: center; }
-    .byr-rank .info { min-width: 0; }
-    .byr-rank .info b { display: block; font-weight: 600; }
-    .byr-rank .info small { opacity: .7; }
-    .byr-track { height: 8px; border-radius: 99px; background: rgba(140, 106, 86, .18); overflow: hidden; margin-top: 8px; }
-    .byr-fill { display: block; height: 100%; border-radius: 99px; background: var(--w, #c48a52); }
-    .byr-rank .nilai { text-align: right; font-weight: 600; white-space: nowrap; }
-    .byr-rank .nilai small { display: block; font-weight: 400; opacity: .7; }
-    .byr-nama { display: flex; align-items: center; gap: 12px; }
-    .byr-tag { background: rgba(224, 123, 42, .14); color: #a85a14; }
-</style>
+@if (session('sukses'))
+    <div style="margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#e8f3e6;color:#2f6b3a;font-weight:600">
+        ✓ {{ session('sukses') }}
+    </div>
+@endif
 
-<div class="hd">
-    <div class="eb">Operator</div>
-    <h1>Data pembeli</h1>
-    <p>Daftar pembeli limbah beserta total pembelian dan nilai transaksinya, dihitung otomatis dari riwayat penjualan.</p>
+<div class="hd hd-aksi">
+    <div class="teks">
+        <div class="eb">Operator</div>
+        <h1>Data pembeli</h1>
+        <p>Daftar pembeli limbah beserta total pembelian dan nilai transaksinya, dihitung otomatis dari riwayat penjualan.</p>
+    </div>
+    <button type="button" class="op-btn" data-modal-buka="modalPembeli" aria-haspopup="dialog">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Tambah pembeli
+    </button>
 </div>
 
 <div class="grid">
@@ -119,7 +104,7 @@
         </ul>
     </section>
 
-    <section class="op-card wd" style="--d:6">
+    <section class="op-card wd full" style="--d:6">
         <div class="hh"><h2>Daftar pembeli</h2><p class="sub" style="margin:0">Kontak dan riwayat pembelian tiap pembeli.</p></div>
         <div class="tw" tabindex="0" role="region" aria-label="Data pembeli">
             <table>
@@ -134,7 +119,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($data as $i => $p)
+                    @forelse ($data as $p)
                         <tr>
                             <td>
                                 <div class="byr-nama">
@@ -148,28 +133,41 @@
                             <td>{{ $p['terakhir'] ? $tgl($p['terakhir']) : '-' }}</td>
                             <td>@if ($p['favorit'])<span class="pill byr-tag">{{ $p['favorit'] }}</span>@else - @endif</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr><td colspan="6" style="text-align:center;padding:24px">Belum ada pembeli. Klik "Tambah pembeli" untuk menambahkan.</td></tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
     </section>
+</div>
 
-    <section class="op-card wd" style="--d:7;padding:30px">
-        <h2>Tambah pembeli</h2>
+{{-- Modal tambah pembeli. Esc, klik area gelap, atau tombol X menutupnya (lihat operator.js).
+     Terbuka otomatis lagi bila server mengembalikan galat validasi. --}}
+<dialog id="modalPembeli" class="op-card op-modal" aria-labelledby="judulPembeli" @if ($errors->any()) data-buka @endif>
+    <div class="op-modal-body">
+        <button type="button" class="op-modal-x" data-modal-tutup aria-label="Tutup">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h2 id="judulPembeli">Tambah pembeli</h2>
         <p class="sub">Isi nama dan kontak pembeli baru, lalu simpan.</p>
-        <form>
+
+        <form id="fPembeli" method="POST" action="{{ route('pembeli.store') }}">
+            @csrf
             <div class="op-row">
                 <div>
                     <label for="nama-pembeli">Nama</label>
-                    <input type="text" id="nama-pembeli" placeholder="Contoh: CV Sawit Jaya">
+                    <input type="text" id="nama-pembeli" name="nama" value="{{ old('nama') }}" placeholder="Contoh: CV Sawit Jaya" autocomplete="off">
+                    @error('nama')<p class="op-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="kontak-pembeli">Kontak</label>
-                    <input type="text" id="kontak-pembeli" placeholder="0812-0000-0000">
+                    <input type="text" id="kontak-pembeli" name="kontak" value="{{ old('kontak') }}" placeholder="0812-0000-0000" inputmode="tel" autocomplete="off">
+                    @error('kontak')<p class="op-error">{{ $message }}</p>@enderror
                 </div>
             </div>
-            <button type="button" class="op-btn">Simpan pembeli <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="submit" class="op-btn">Simpan pembeli <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-    </section>
-</div>
+    </div>
+</dialog>
 @endsection

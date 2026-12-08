@@ -9,6 +9,15 @@
 <link rel="icon" href="{{ asset('template/favicon.ico') }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{{ asset('template/css/operator.css') }}">
+<style>
+  /* Submenu dropdown (Data Master) */
+  nav a.grp .chev{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+  nav a.grp[aria-expanded="false"] .chev{transform:rotate(180deg)}
+  nav .sub{margin:.15rem 0 .4rem 1.7rem;padding-left:.8rem;border-left:1px solid rgba(255,255,255,.16)}
+  nav .sub[hidden]{display:none}
+  nav .sub a{font-size:.88em;opacity:.85;padding:.45rem .7rem}
+  nav .sub a.on{opacity:1}
+</style>
 <script>try{var t=localStorage.getItem('silisa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="{{ asset('template/js/operator.js') }}" defer></script>
 </head>
@@ -24,14 +33,30 @@
 <symbol id="hex" viewBox="0 0 24 24"><path d="m12 3 7.500 4.300v8.400L12 20l-7.500-4.300V7.300z"/></symbol>
 <symbol id="al" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500v.01"/></symbol>
 <symbol id="lf" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 21C3 11 9 4 21 3c0 11-6 17-16 17zM4 20 14 10" /></symbol>
+{{-- ikon baru untuk menu admin --}}
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-7h6v7"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6M4 11.500v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/></symbol>
+<symbol id="hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7.500V12l3 2"/></symbol>
 </defs></svg>
 
 @php
     $peran = auth()->user()->peran ?? null;
 
+    /*
+     | Format item menu: [label, ikon, [nama route...], [anak menu (opsional)]]
+     | Anak menu: [label, [nama route...]]
+     | Nama route dicoba berurutan; pakai yang pertama yang ada.
+     | Sesuaikan nama route di bawah dengan routes/web.php kamu.
+     */
     if ($peran === 'admin') {
         $nav = [
+            ['Dashboard Admin', 'home', ['admin.dashboard', 'admin.dashboard.index']],
             ['Kelola akun', 'usr', ['admin.kelola-akun.index']],
+            ['Data Master', 'db', [], [
+                ['Jenis Limbah & Harga', ['admin.jenis-limbah.index', 'jenis-limbah.index']],
+                ['Data Pembeli', ['admin.pembeli.index', 'admin.data-pembeli.index']],
+            ]],
+            ['Log Aktivitas', 'hist', ['admin.log-aktivitas.index', 'admin.log-aktivitas']],
         ];
     } elseif ($peran === 'manajer') {
         $nav = [
@@ -53,14 +78,43 @@
         foreach ($names as $n) { if (Route::has($n)) return route($n); }
         return '#';
     };
+
+    $isActive = function ($names) {
+        foreach ($names as $n) {
+            if (request()->routeIs(\Illuminate\Support\Str::beforeLast($n, '.index') . '*')) return true;
+        }
+        return false;
+    };
 @endphp
 <aside>
   <div class="brand"><span class="logo" id="logo"></span><div><b>SiLiSa</b><small>Sistem Informasi Limbah Sawit</small></div></div>
   <div class="mh">MENU</div>
   <nav>
-    @foreach ($nav as [$label, $icon, $names])
-      @php $aktif = request()->routeIs(\Illuminate\Support\Str::beforeLast($names[0], '.index') . '*'); @endphp
-      <a href="{{ $href($names) }}" @class(['on' => $aktif]) @if ($aktif) aria-current="page" @endif><svg class="i"><use href="#{{ $icon }}"/></svg>{{ $label }}</a>
+    @foreach ($nav as $item)
+      @php
+          [$label, $icon, $names] = $item;
+          $children = $item[3] ?? null;
+      @endphp
+
+      @if ($children)
+        @php
+            $open = collect($children)->contains(fn ($c) => $isActive($c[1]));
+            $gid  = 'sub-' . \Illuminate\Support\Str::slug($label);
+        @endphp
+        <a href="#" class="grp" role="button" data-toggle="{{ $gid }}" aria-expanded="{{ $open ? 'true' : 'false' }}">
+          <svg class="i"><use href="#{{ $icon }}"/></svg>{{ $label }}
+          <svg class="chev" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+        </a>
+        <div class="sub" id="{{ $gid }}" @unless($open) hidden @endunless>
+          @foreach ($children as [$clabel, $cnames])
+            @php $caktif = $isActive($cnames); @endphp
+            <a href="{{ $href($cnames) }}" @class(['on' => $caktif]) @if ($caktif) aria-current="page" @endif>{{ $clabel }}</a>
+          @endforeach
+        </div>
+      @else
+        @php $aktif = $isActive([$names[0]]); @endphp
+        <a href="{{ $href($names) }}" @class(['on' => $aktif]) @if ($aktif) aria-current="page" @endif><svg class="i"><use href="#{{ $icon }}"/></svg>{{ $label }}</a>
+      @endif
     @endforeach
   </nav>
   <div class="me">
@@ -81,5 +135,18 @@
   @yield('content')
 </main>
 <div id="toast" role="status"></div>
+
+<script>
+  // Buka/tutup dropdown menu (Data Master)
+  document.querySelectorAll('nav a[data-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sub = document.getElementById(btn.dataset.toggle);
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      sub.hidden = open;
+    });
+  });
+</script>
 </body>
 </html>

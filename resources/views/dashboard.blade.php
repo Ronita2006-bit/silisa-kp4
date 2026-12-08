@@ -4,6 +4,26 @@
 
 @section('content')
 
+@php
+  $user  = auth()->user();
+  $peran = $user->peran;
+
+  // Tujuan tombol "Lihat Detail"
+  $detailUrl = match ($peran) {
+    'manajer'  => route('manajer.detail'),
+    'operator' => route('stok'),
+    'admin'    => route('jenis-limbah.index'),
+    default    => '#',
+  };
+  // Tujuan "Lihat Semua" di panel peringatan
+  $stokUrl = match ($peran) {
+    'manajer'  => route('manajer.stok'),
+    'operator' => route('stok'),
+    'admin'    => route('jenis-limbah.index'),
+    default    => '#',
+  };
+@endphp
+
 <link rel="stylesheet" href="{{ asset('template/css/dashboard.css') }}">
 
 <div class="sl-dash">
@@ -11,30 +31,46 @@
   {{-- Banner sambutan --}}
   <section class="sl-hero">
     <div class="sl-hero-text">
-      <p class="sl-hello">Hallo, Operator! 👋</p>
+      <p class="sl-hello">Hallo, {{ $user->name }}! 👋</p>
       <h1>Selamat datang di SiLiSa</h1>
       <p class="sl-sub">Pantau dan kelola informasi limbah kelapa sawit dengan lebih mudah dan cepat.</p>
-      <a href="#" class="sl-btn">Lihat Detail <span>→</span></a>
+      <a href="{{ $detailUrl }}" class="sl-btn">Lihat Detail <span>→</span></a>
     </div>
   </section>
 
-  {{-- Kartu ringkasan --}}
+  {{-- Kartu ringkasan (angka sama dengan halaman Laporan) --}}
   <section class="sl-kpis">
     <article class="sl-kpi">
       <div class="sl-ico green">♻️</div>
-      <div><small>Total Limbah</small><strong>12.5 Ton</strong><span class="up">↑ 8%</span></div>
+      <div>
+        <small>Total Dihasilkan</small>
+        <strong>{{ number_format($ringkasan['dihasilkan'], 0, ',', '.') }} Ton</strong>
+        <span style="color:#8a6f55;font-size:12px">5 hari terakhir</span>
+      </div>
     </article>
     <article class="sl-kpi">
       <div class="sl-ico orange">🔄</div>
-      <div><small>Limbah Terjual</small><strong>10.2 Ton</strong><span class="up">↑ 12%</span></div>
+      <div>
+        <small>Limbah Terjual</small>
+        <strong>{{ number_format($ringkasan['terjual'], 0, ',', '.') }} Ton</strong>
+        <span style="color:#8a6f55;font-size:12px">5 hari terakhir</span>
+      </div>
     </article>
     <article class="sl-kpi">
-      <div class="sl-ico green">🗑️</div>
-      <div><small>Sisa Limbah</small><strong>2.3 Ton</strong><span class="down">↓ 5%</span></div>
+      <div class="sl-ico green">📦</div>
+      <div>
+        <small>Stok Saat Ini</small>
+        <strong>{{ number_format($ringkasan['sisa'], 0, ',', '.') }} Ton</strong>
+        <span style="color:#8a6f55;font-size:12px">di gudang</span>
+      </div>
     </article>
     <article class="sl-kpi">
-      <div class="sl-ico orange">📅</div>
-      <div><small>Aktivitas Hari Ini</small><strong>28</strong><span class="up">↑ 10%</span></div>
+      <div class="sl-ico orange">💰</div>
+      <div>
+        <small>Pendapatan</small>
+        <strong>Rp {{ number_format($ringkasan['pendapatan'], 0, ',', '.') }}</strong>
+        <span style="color:#8a6f55;font-size:12px">5 hari terakhir</span>
+      </div>
     </article>
   </section>
 
@@ -42,11 +78,10 @@
     {{-- Grafik tren --}}
     <section class="sl-card">
       <div class="sl-card-head">
-        <h3>📈 Tren Pengelolaan Limbah</h3>
+        <h3>📈 Tren 5 Hari Terakhir</h3>
         <div class="sl-tabs" id="slTabs">
-          <button class="active" data-r="harian">Harian</button>
-          <button data-r="mingguan">Mingguan</button>
-          <button data-r="bulanan">Bulanan</button>
+          <button class="active" data-r="dihasilkan">Dihasilkan</button>
+          <button data-r="terjual">Terjual</button>
         </div>
       </div>
       <div class="sl-chart-wrap">
@@ -55,34 +90,52 @@
       </div>
     </section>
 
-    {{-- Kolom kanan (pakai div, bukan aside, supaya tidak kena gaya sidebar template) --}}
+    {{-- Kolom kanan --}}
     <div class="sl-side">
       <section class="sl-card">
         <div class="sl-card-head">
-          <h3>🔔 Notifikasi</h3><a href="#" class="sl-link">Lihat Semua →</a>
+          <h3>🔔 Peringatan Stok</h3><a href="{{ $stokUrl }}" class="sl-link">Lihat Semua →</a>
         </div>
-        <div class="sl-notif">
-          <span class="sl-check">✓</span>
-          <div><b>Data limbah hari ini berhasil diperbarui</b><small>2 jam yang lalu</small></div>
-        </div>
+        @forelse ($peringatan as $p)
+          <div class="sl-notif">
+            <span class="sl-check">!</span>
+            <div>
+              <b>Stok {{ $p['nama'] }} {{ strtolower($p['status']) }}</b>
+              <small>Terisi {{ $p['persen'] }}% dari kapasitas</small>
+            </div>
+          </div>
+        @empty
+          <div class="sl-notif">
+            <span class="sl-check">✓</span>
+            <div><b>Semua stok dalam kondisi aman</b><small>Belum ada peringatan</small></div>
+          </div>
+        @endforelse
       </section>
 
       <section class="sl-card">
         <div class="sl-card-head"><h3>⚡ Aksi Cepat</h3></div>
         <div class="sl-quick">
-          <a href="#"><i>📝</i>Input Data Limbah</a>
-          <a href="#"><i>📊</i>Lihat Laporan</a>
+          @if ($peran === 'operator')
+            <a href="{{ route('catat-limbah') }}"><i>📝</i>Input Data Limbah</a>
+            <a href="{{ route('stok') }}"><i>📦</i>Lihat Stok</a>
+          @elseif ($peran === 'manajer')
+            <a href="{{ route('laporan') }}"><i>📊</i>Lihat Laporan</a>
+            <a href="{{ route('manajer.stok') }}"><i>📦</i>Lihat Stok</a>
+          @elseif ($peran === 'admin')
+            <a href="{{ route('jenis-limbah.index') }}"><i>🗂️</i>Jenis Limbah</a>
+            <a href="{{ route('pengguna.index') }}"><i>👥</i>Pengguna</a>
+          @endif
           <a href="#"><i>❓</i>FAQ</a>
         </div>
       </section>
 
       <section class="sl-card">
         <div class="sl-card-head"><h3>📦 Stok per Jenis Limbah</h3></div>
-        @foreach ([['TKKS', 70], ['Cangkang', 45], ['Serat', 85]] as [$nama, $persen])
+        @foreach ($stok as $s)
           <div class="sl-bar">
-            <div class="sl-bar-label"><span>{{ $nama }}</span><b>{{ $persen }}%</b></div>
+            <div class="sl-bar-label"><span>{{ $s['nama'] }}</span><b>{{ $s['persen'] }}%</b></div>
             <div class="sl-bar-track">
-              <div class="sl-bar-fill {{ $persen >= 80 ? 'warn' : '' }}" style="width: {{ $persen }}%"></div>
+              <div class="sl-bar-fill {{ $s['persen'] >= 80 ? 'warn' : '' }}" style="width: {{ min(100, $s['persen']) }}%"></div>
             </div>
           </div>
         @endforeach
@@ -93,10 +146,10 @@
 
 <script>
 (function () {
+  const G = @json($grafik);
   const DATA = {
-    harian:   { l: ['08.00','10.00','12.00','14.00','16.00','18.00','20.00','22.00'], v: [6.5,8,8.5,11,12.5,10,13,10.5] },
-    mingguan: { l: ['Sen','Sel','Rab','Kam','Jum','Sab','Min'], v: [9,11,8,13,12,10,7] },
-    bulanan:  { l: ['Mgg 1','Mgg 2','Mgg 3','Mgg 4'], v: [48,55,52,60] }
+    dihasilkan: { l: G.label, v: G.dihasilkan },
+    terjual:    { l: G.label, v: G.terjual }
   };
   const svg = document.getElementById('slChart'), tip = document.getElementById('slTip');
   const W = 640, H = 260, P = { l: 40, r: 16, t: 20, b: 34 };
@@ -112,13 +165,13 @@
 
   function draw(range) {
     const { l, v } = DATA[range];
-    const max = Math.ceil(Math.max(...v) / 5) * 5;
+    const max = (Math.ceil(Math.max(...v) / 40) * 40) || 40;
     const x = i => P.l + i * (W - P.l - P.r) / (v.length - 1);
     const y = n => H - P.b - n / max * (H - P.t - P.b);
     const pts = v.map((n, i) => [x(i), y(n)]);
     let h = '<defs><linearGradient id="slg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8793a" stop-opacity=".35"/><stop offset="1" stop-color="#b8793a" stop-opacity="0"/></linearGradient></defs>';
-    for (let g = 0; g <= 3; g++) {
-      const val = max / 3 * g;
+    for (let g = 0; g <= 4; g++) {
+      const val = max / 4 * g;
       h += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(val)}" y2="${y(val)}" stroke="#eadfce"/>
             <text x="${P.l - 8}" y="${y(val) + 4}" text-anchor="end" font-size="11" fill="#8a6f55">${Math.round(val)}</text>`;
     }
@@ -145,7 +198,7 @@
     document.querySelectorAll('#slTabs button').forEach(x => x.classList.remove('active'));
     b.classList.add('active'); draw(b.dataset.r);
   }));
-  draw('harian');
+  draw('dihasilkan');
 })();
 </script>
 

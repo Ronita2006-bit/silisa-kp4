@@ -8,35 +8,32 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Operator tetap memakai dashboard lama.
-        // Admin & manajer memakai dashboard ringkasan.
-        if (! in_array(auth()->user()->peran, ['admin', 'manajer'])) {
-            return view('dashboard');
+        // Admin punya dashboard sendiri
+        if (auth()->user()->peran === 'admin') {
+            return redirect()->route('admin.dashboard');
         }
 
-        // ==========================================================
-        // DATA SIMULASI. Nanti diganti dengan query dari database.
-        // Semua data diambil dari StokSimulasi.
-        // ==========================================================
+        // DATA SIMULASI, sama dengan halaman Laporan.
+        // Nanti cukup ganti isi StokSimulasi dengan query database.
         $stok   = StokSimulasi::semua();
         $harian = StokSimulasi::harian();
+
+        $ringkasan = [
+            'dihasilkan' => $stok->sum('dihasilkan'),
+            'terjual'    => $stok->sum('terjual'),
+            'sisa'       => $stok->sum('jumlah'),
+            'pendapatan' => $stok->sum('pendapatan'),
+        ];
 
         // Peringatan muncul kalau stok >= 80% kapasitas
         $peringatan = $stok->filter(fn ($s) => $s['persen'] >= 80)->values();
 
-        $ringkasan = [
-            'dihasilkan_hari_ini' => $harian->last()['dihasilkan'],
-            'total_stok'          => $stok->sum('jumlah'),
-            'terjual_5_hari'      => $stok->sum('terjual'),
-            'pendapatan'          => $stok->sum('pendapatan'),
-        ];
-
-        // Batas atas sumbu grafik, dibulatkan ke kelipatan 50
         $grafik = [
-            'hari' => $harian,
-            'maks' => max(50, ceil($harian->max('dihasilkan') / 50) * 50),
+            'label'      => $harian->pluck('label')->values(),
+            'dihasilkan' => $harian->pluck('dihasilkan')->values(),
+            'terjual'    => $harian->pluck('terjual')->values(),
         ];
 
-        return view('dashboard', compact('peringatan', 'ringkasan', 'grafik'));
+        return view('dashboard', compact('stok', 'ringkasan', 'peringatan', 'grafik'));
     }
 }
