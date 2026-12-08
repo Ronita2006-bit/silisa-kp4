@@ -1,97 +1,150 @@
 @extends('layouts.silisa')
 
 @section('title', 'Kelola Akun · SiLiSa')
-@section('trail', 'Kelola akun')
+@section('trail', 'Kelola Akun')
 
 @section('content')
 <style>
-    .ka-card { border:1px solid rgba(150,110,70,.25); border-radius:20px; padding:24px; margin-top:20px; }
-    .ka-card h2 { margin:0 0 16px; }
-    .ka-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-    .ka-form label { display:block; font-weight:600; }
-    .ka-form input, .ka-form select { width:100%; box-sizing:border-box; margin-top:6px; padding:10px 12px; border:1px solid #c9ad8f; border-radius:10px; font:inherit; background:#fff; color:#2a1b15; }
-    .ka-btn { padding:10px 18px; border:0; border-radius:999px; background:#3d2413; color:#fff; font:inherit; font-weight:600; cursor:pointer; }
-    .ka-wrap { overflow-x:auto; }
-    .ka-table { width:100%; border-collapse:collapse; }
-    .ka-table th, .ka-table td { text-align:left; padding:12px 8px; border-bottom:1px solid rgba(150,110,70,.25); }
-    .ka-msg { margin-top:16px; padding:12px 16px; border-radius:12px; color:#2a1b15; }
-    .ka-ok { background:#dcefd8; }
-    .ka-err { background:#f8d7d2; }
+    .ka-alert-bad { background:var(--bad); color:var(--badt); }
+    .ka-act { display:inline-block; padding:4px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px; font-weight:600; color:var(--ink); background:transparent; font-family:inherit; cursor:pointer; }
+    .ka-act:hover { background:var(--soft); }
+    .ka-act.off { border-color:rgba(192,65,44,.3); color:var(--badt); }
+    .ka-act.off:hover { background:var(--bad); }
+    .ka-act.on { border-color:rgba(47,90,28,.3); color:var(--okt); }
+    .ka-act.on:hover { background:var(--ok); }
+    .ka-modal-fields { display:grid; gap:16px; margin-bottom:22px; }
+    .ka-modal-fields select { margin-bottom:0; }
+    .ka-modal-fields .op-error { margin:6px 0 0; }
 </style>
 
+<div class="hd hd-aksi">
+    <div class="teks">
+        <span class="eb">Manajemen Pengguna</span>
+        <h1>Kelola Akun</h1>
+        <p>Tambah akun pengguna, atur peran, dan kelola status aktif akun di sistem.</p>
+    </div>
+    <button type="button" class="op-btn" data-modal-buka="modalAkun" aria-haspopup="dialog">
+        <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Tambah akun
+    </button>
+</div>
+
 @if (session('sukses'))
-    <div class="ka-msg ka-ok" role="status">{{ session('sukses') }}</div>
+    <div class="op-alert ok" role="status">{{ session('sukses') }}</div>
 @endif
 @if (session('gagal'))
-    <div class="ka-msg ka-err" role="alert">{{ session('gagal') }}</div>
-@endif
-@if ($errors->any())
-    <div class="ka-msg ka-err" role="alert">
-        @foreach ($errors->all() as $pesan)
-            <div>{{ $pesan }}</div>
-        @endforeach
-    </div>
+    <div class="op-alert ka-alert-bad" role="alert">{{ session('gagal') }}</div>
 @endif
 
-<section class="ka-card">
-    <h2>Tambah akun</h2>
-    <form method="POST" action="{{ route('admin.kelola-akun.store') }}">
-        @csrf
-        <div class="ka-form">
-            <label>Nama
-                <input type="text" name="name" value="{{ old('name') }}" required>
-            </label>
-            <label>Email
-                <input type="email" name="email" value="{{ old('email') }}" autocomplete="off" required>
-            </label>
-            <label>Peran
-                <select name="peran" required>
-                    @foreach (['operator', 'manajer', 'admin'] as $p)
-                        <option value="{{ $p }}" @selected(old('peran') === $p)>{{ ucfirst($p) }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label>Password (minimal 8 karakter)
-                <input type="password" name="password" autocomplete="new-password" required>
-            </label>
-            <label>Ulangi password
-                <input type="password" name="password_confirmation" autocomplete="new-password" required>
-            </label>
+<div class="grid">
+    <div class="op-card st" style="--d:0">
+        <div class="l">Total Pengguna<span class="ic a"><svg class="i"><use href="#usr"/></svg></span></div>
+        <div class="v"><span class="num">{{ $akun->count() }}</span><em>akun</em></div>
+        <small>Terdaftar di sistem</small>
+    </div>
+    <div class="op-card st" style="--d:1">
+        <div class="l">Akun Aktif<span class="ic g"><svg class="i"><use href="#hex"/></svg></span></div>
+        <div class="v"><span class="num">{{ $akun->where('status', 'aktif')->count() }}</span><em>aktif</em></div>
+        <small>Dapat masuk ke aplikasi</small>
+    </div>
+    <div class="op-card st" style="--d:2">
+        <div class="l">Akun Nonaktif<span class="ic r"><svg class="i"><use href="#al"/></svg></span></div>
+        <div class="v"><span class="num">{{ $akun->where('status', 'nonaktif')->count() }}</span><em>nonaktif</em></div>
+        <small>Akses login dinonaktifkan</small>
+    </div>
+
+    <section class="op-card wd full" style="--d:3">
+        <div class="hh">
+            <h2>Daftar Akun</h2>
+            <p class="sub" style="margin:0">Semua akun pengguna beserta peran dan status aksesnya.</p>
         </div>
-        <p><button class="ka-btn" type="submit">Tambah akun</button></p>
-    </form>
-</section>
-
-<section class="ka-card">
-    <h2>Daftar akun</h2>
-    <div class="ka-wrap">
-        <table class="ka-table">
-            <thead>
-                <tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th>Aksi</th></tr>
-            </thead>
-            <tbody>
-                @foreach ($akun as $u)
+        <div class="tw" tabindex="0" role="region" aria-label="Daftar akun pengguna">
+            <table>
+                <thead>
                     <tr>
-                        <td>{{ $u->name }}</td>
-                        <td>{{ $u->email }}</td>
-                        <td>{{ ucfirst($u->peran) }}</td>
-                        <td>{{ ucfirst($u->status) }}</td>
-                        <td>
-                            @if ($u->id === auth()->id())
-                                Akun kamu
-                            @else
-                                <form method="POST" action="{{ route('admin.kelola-akun.status', $u) }}"
-                                      onsubmit="return confirm('Yakin ingin mengubah status akun ini?')">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button class="ka-btn" type="submit">{{ $u->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }}</button>
-                                </form>
-                            @endif
-                        </td>
+                        <th scope="col">No</th>
+                        <th scope="col">Nama</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Peran</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Aksi</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @forelse ($akun as $u)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $u->name }}</td>
+                            <td>{{ $u->email }}</td>
+                            <td>{{ ucfirst($u->peran) }}</td>
+                            <td><span class="pill {{ $u->status === 'aktif' ? 'ok' : 'bad' }}">{{ ucfirst($u->status) }}</span></td>
+                            <td>
+                                @if ($u->id === auth()->id())
+                                    <span style="color:var(--mut);font-size:13px;font-weight:600">Akun kamu</span>
+                                @else
+                                    <form method="POST" action="{{ route('admin.kelola-akun.status', $u) }}" style="display:inline"
+                                          onsubmit="return confirm('Yakin ingin mengubah status akun {{ $u->name }}?')">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button class="ka-act {{ $u->status === 'aktif' ? 'off' : 'on' }}" type="submit">
+                                            {{ $u->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="6">Belum ada akun pengguna.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<dialog id="modalAkun" class="op-card op-modal" aria-labelledby="judulAkun" @if ($errors->any()) data-buka @endif>
+    <div class="op-modal-body">
+        <button type="button" class="op-modal-x" data-modal-tutup aria-label="Tutup">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h2 id="judulAkun">Tambah akun</h2>
+        <p class="sub">Isi data akun baru, lalu simpan.</p>
+
+        <form method="POST" action="{{ route('admin.kelola-akun.store') }}">
+            @csrf
+            <div class="ka-modal-fields">
+                <div>
+                    <label for="ka-name">Nama</label>
+                    <input type="text" id="ka-name" name="name" value="{{ old('name') }}" placeholder="Contoh: Budi Santoso" required>
+                    @error('name')<p class="op-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="ka-email">Email</label>
+                    <input type="email" id="ka-email" name="email" value="{{ old('email') }}" placeholder="nama@silisa.test" autocomplete="off" required>
+                    @error('email')<p class="op-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="ka-peran">Peran</label>
+                    <select id="ka-peran" name="peran" required>
+                        @foreach (['operator', 'manajer', 'admin'] as $p)
+                            <option value="{{ $p }}" @selected(old('peran') === $p)>{{ ucfirst($p) }}</option>
+                        @endforeach
+                    </select>
+                    @error('peran')<p class="op-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="ka-password">Password (minimal 8 karakter)</label>
+                    <input type="password" id="ka-password" name="password" autocomplete="new-password" required>
+                    @error('password')<p class="op-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="ka-password-confirm">Ulangi password</label>
+                    <input type="password" id="ka-password-confirm" name="password_confirmation" autocomplete="new-password" required>
+                </div>
+            </div>
+            <button class="op-btn" type="submit">
+                Simpan akun <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+        </form>
     </div>
-</section>
+</dialog>
 @endsection

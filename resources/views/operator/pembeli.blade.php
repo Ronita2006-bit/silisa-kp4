@@ -5,9 +5,8 @@
 
 @section('content')
 @php
-    // $pembeli datang dari PembeliController (tabel pembeli).
-    // Penjualan belum punya tabel, jadi sementara kosong.
-    $penjualan = [];
+    // $pembeli dan $penjualan datang dari PembeliController (tabel pembeli & penjualan).
+    $penjualan = $penjualan ?? [];
 
     $rp = fn ($angka) => 'Rp ' . number_format($angka, 0, ',', '.');
     $inisial = fn ($nama) => collect(explode(' ', $nama))->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
@@ -17,7 +16,9 @@
     $jual = collect($penjualan);
 
     $data = collect($pembeli)->map(function ($p) use ($jual) {
-        $t = $jual->where('pembeli', $p['nama']);
+        $t = isset($p['id'])
+            ? $jual->where('pembeli_id', $p['id'])
+            : $jual->where('pembeli', $p['nama']);
         $p['ton'] = $t->sum('ton');
         $p['nilai'] = $t->sum(fn ($x) => $x['ton'] * $x['harga']);
         $p['transaksi'] = $t->count();
@@ -29,7 +30,7 @@
     $peringkat = $data->sortByDesc('ton')->values();
     $totalTon = $data->sum('ton');
     $totalNilai = $data->sum('nilai');
-    $terbaru = $jual->sortByDesc('tgl')->take(4)->values();
+    $terbaru = $jual->sortByDesc(fn ($x) => ($x['tgl'] ?? '') . '-' . str_pad((string) ($x['id'] ?? 0), 10, '0', STR_PAD_LEFT))->take(4)->values();
 @endphp
 
 @if (session('sukses'))

@@ -1,27 +1,26 @@
-@extends('layouts.app')
+@extends('layouts.silisa')
 
 @section('title', 'Edit Jenis Limbah · SiLiSa')
-@section('trail', 'Jenis Limbah / Edit')
-@section('page', 'jenis-limbah')
+@section('trail', 'Jenis Limbah & Harga / Edit')
 
 @section('content')
-<div class="page-head">
-    <div>
-        <p class="eyebrow">Data master</p>
-        <h1>Edit jenis limbah</h1>
+<div class="hd hd-aksi">
+    <div class="teks">
+        <span class="eb">Data Master</span>
+        <h1>Edit Jenis Limbah</h1>
+        <p>Perbarui data kategori limbah, kapasitas penyimpanan, dan harga standar.</p>
     </div>
-    <div class="actions">
-        <a class="button" href="{{ route('jenis-limbah.index') }}">Kembali</a>
-    </div>
+    <a class="op-btn" href="{{ route('jenis-limbah.index') }}">Kembali</a>
 </div>
 
-<section class="panel">
-    <div class="panel-head"><h2>Form jenis limbah</h2></div>
-    <form action="{{ route('jenis-limbah.update', $jenisLimbah) }}" method="POST" style="padding:1.25rem">
+<section class="op-card" style="position:relative;z-index:2">
+    <h2 style="margin-bottom:4px">Form Jenis Limbah</h2>
+    <p class="sub">Ubah data jenis limbah yang diperlukan, lalu perbarui.</p>
+    <form action="{{ route('jenis-limbah.update', $jenisLimbah) }}" method="POST">
         @csrf
         @method('PUT')
         @include('jenis-limbah._form')
-        <button type="submit" class="button" style="margin-top:1rem">Perbarui</button>
+        <button type="submit" class="op-btn" style="margin-top:20px">Perbarui <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
 </section>
 @endsection

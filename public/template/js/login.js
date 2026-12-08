@@ -75,20 +75,33 @@
 
 (function(){
   var form=document.getElementById('login-form'), s1=document.getElementById('langkah-peran'), s2=document.getElementById('langkah-akun'),
-      sub=document.getElementById('sub-login'), badge=document.getElementById('peran-terpilih'), pw=document.getElementById('password'),
-      go=document.getElementById('goBtn'), nama={operator:'Operator',manajer:'Manajer',admin:'Admin'};
+      sub=document.getElementById('sub-login'), badge=document.getElementById('peran-terpilih'), badgeBox=badge?badge.closest('.badge-peran'):null,
+      pw=document.getElementById('password'), go=document.getElementById('goBtn'), nama={operator:'Operator',manajer:'Manajer',admin:'Admin'};
   function peran(){return form.querySelector('input[name="peran"]:checked').value}
-  function langkah2(){badge.textContent=nama[peran()];s1.hidden=true;s2.hidden=false;sub.textContent='Masuk dengan email dan password akunmu.';document.getElementById('email').focus()}
+  function syncPeran(){var p=peran(); badge.textContent=nama[p]; if(badgeBox) badgeBox.setAttribute('data-peran',p);}
+  function langkah2(){syncPeran();s1.hidden=true;s2.hidden=false;sub.textContent='Masuk dengan email dan password akunmu.';document.getElementById('email').focus()}
   function langkah1(){s2.hidden=true;s1.hidden=false;sub.textContent='Pilih peran untuk melanjutkan.'}
+  function spawnRipple(el,e){
+    var b=el.getBoundingClientRect(), r=document.createElement('span');
+    r.className='ripple'; r.style.left=(e.clientX-b.left)+'px'; r.style.top=(e.clientY-b.top)+'px';
+    el.appendChild(r); r.addEventListener('animationend',function(){r.remove();});
+  }
   document.getElementById('btn-lanjut').addEventListener('click',langkah2);
   document.getElementById('btn-ganti').addEventListener('click',langkah1);
   document.getElementById('btn-lihat').addEventListener('click',function(){var t=pw.type==='password';pw.type=t?'text':'password';this.textContent=t?'Sembunyikan':'Tampilkan'});
+  form.querySelectorAll('.role').forEach(function(el){
+    el.addEventListener('click',function(e){spawnRipple(el,e);});
+    el.addEventListener('dblclick',langkah2);
+  });
+  form.querySelectorAll('.go').forEach(function(btn){
+    btn.addEventListener('click',function(e){if(e.clientX||e.clientY) spawnRipple(btn,e);});
+  });
   form.addEventListener('submit',function(e){
     if(!s1.hidden){e.preventDefault();langkah2();return}
     go.classList.add('loading');go.querySelector('.lbl').textContent='Memuat…';
   });
   window.addEventListener('pageshow',function(){go.classList.remove('loading');go.querySelector('.lbl').textContent='Masuk'});
-  badge.textContent=nama[peran()];
+  syncPeran();
   if(!s2.hidden) sub.textContent='Masuk dengan email dan password akunmu.';
 })();
 

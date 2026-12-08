@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LogAktivitas;
 use App\Support\StokSimulasi;
 use Illuminate\Support\Carbon;
 
@@ -14,8 +15,8 @@ class LaporanController extends Controller
 
         $total = [
             'dihasilkan' => $laporan->sum('dihasilkan'),
-            'terjual'    => $laporan->sum('terjual'),
-            'jumlah'     => $laporan->sum('jumlah'),
+            'terjual' => $laporan->sum('terjual'),
+            'jumlah' => $laporan->sum('jumlah'),
             'pendapatan' => $laporan->sum('pendapatan'),
         ];
 
@@ -31,7 +32,9 @@ class LaporanController extends Controller
     public function exportExcel()
     {
         $laporan = StokSimulasi::semua();
-        $namaFile = 'laporan-limbah-' . now()->format('Ymd') . '.csv';
+        $namaFile = 'laporan-limbah-'.now()->format('Ymd').'.csv';
+
+        LogAktivitas::catat('Mengekspor laporan limbah (CSV)');
 
         return response()->streamDownload(function () use ($laporan) {
             $out = fopen('php://output', 'w');
@@ -50,12 +53,12 @@ class LaporanController extends Controller
     private function periode(): string
     {
         $akhir = Carbon::today()->locale('id');
-        $awal  = $akhir->copy()->subDays(4);
+        $awal = $akhir->copy()->subDays(4);
 
         $awalTeks = $awal->month === $akhir->month
             ? $awal->format('d')
             : $awal->translatedFormat('d M');
 
-        return $awalTeks . ' sampai ' . $akhir->translatedFormat('d M Y');
+        return $awalTeks.' sampai '.$akhir->translatedFormat('d M Y');
     }
 }

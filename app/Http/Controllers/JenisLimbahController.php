@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\JenisLimbah;
+use App\Models\LogAktivitas;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,9 @@ class JenisLimbahController extends Controller
 
     public function store(Request $request)
     {
-        JenisLimbah::create($this->validated($request));
+        $jenisLimbah = JenisLimbah::create($this->validated($request));
+
+        LogAktivitas::catat("Menambahkan jenis limbah: {$jenisLimbah->nama}");
 
         return redirect()->route('jenis-limbah.index')
             ->with('success', 'Jenis limbah berhasil ditambahkan.');
@@ -37,13 +40,18 @@ class JenisLimbahController extends Controller
     {
         $jenisLimbah->update($this->validated($request, $jenisLimbah->id));
 
+        LogAktivitas::catat("Memperbarui jenis limbah: {$jenisLimbah->nama}");
+
         return redirect()->route('jenis-limbah.index')
             ->with('success', 'Jenis limbah berhasil diperbarui.');
     }
 
     public function destroy(JenisLimbah $jenisLimbah)
     {
+        $nama = $jenisLimbah->nama;
         $jenisLimbah->delete();
+
+        LogAktivitas::catat("Menghapus jenis limbah: {$nama}");
 
         return redirect()->route('jenis-limbah.index')
             ->with('success', 'Jenis limbah berhasil dihapus.');

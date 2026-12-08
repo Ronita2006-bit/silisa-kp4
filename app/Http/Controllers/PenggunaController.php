@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LogAktivitas;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -11,6 +12,7 @@ class PenggunaController extends Controller
     public function index()
     {
         $pengguna = User::orderBy('name')->paginate(10);
+
         return view('pengguna.index', compact('pengguna'));
     }
 
@@ -22,14 +24,16 @@ class PenggunaController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'     => ['required', 'string', 'max:100'],
-            'email'    => ['required', 'email', 'max:150', 'unique:users,email'],
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'peran'    => ['required', Rule::in(['admin', 'manajer', 'operator'])],
+            'peran' => ['required', Rule::in(['admin', 'manajer', 'operator'])],
         ]);
 
         $data['status'] = 'aktif';
         User::create($data);
+
+        LogAktivitas::catat("Menambahkan akun: {$data['email']} (".ucfirst($data['peran']).')');
 
         return redirect()->route('pengguna.index')
             ->with('success', 'Akun berhasil ditambahkan.');
@@ -43,10 +47,10 @@ class PenggunaController extends Controller
     public function update(Request $request, User $pengguna)
     {
         $data = $request->validate([
-            'name'     => ['required', 'string', 'max:100'],
-            'email'    => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($pengguna->id)],
+            'name' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($pengguna->id)],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-            'peran'    => ['required', Rule::in(['admin', 'manajer', 'operator'])],
+            'peran' => ['required', Rule::in(['admin', 'manajer', 'operator'])],
         ]);
 
         // kata sandi hanya diganti kalau diisi
@@ -55,6 +59,8 @@ class PenggunaController extends Controller
         }
 
         $pengguna->update($data);
+
+        LogAktivitas::catat("Memperbarui akun: {$pengguna->email}");
 
         return redirect()->route('pengguna.index')
             ->with('success', 'Akun berhasil diperbarui.');
@@ -66,9 +72,13 @@ class PenggunaController extends Controller
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
         }
 
+        $statusBaru = $pengguna->status === 'aktif' ? 'nonaktif' : 'aktif';
+
         $pengguna->update([
-            'status' => $pengguna->status === 'aktif' ? 'nonaktif' : 'aktif',
+            'status' => $statusBaru,
         ]);
+
+        LogAktivitas::catat(($statusBaru === 'aktif' ? 'Mengaktifkan' : 'Menonaktifkan')." akun: {$pengguna->email}");
 
         return back()->with('success', 'Status akun berhasil diubah.');
     }

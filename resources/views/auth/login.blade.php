@@ -165,7 +165,7 @@
 
       {{-- LANGKAH 2: email dan password --}}
       <div id="langkah-akun" {{ $errors->any() ? '' : 'hidden' }}>
-        <div class="badge-peran"><span>Masuk sebagai <strong id="peran-terpilih">Operator</strong></span><button type="button" id="btn-ganti" class="link-ganti">Ganti peran</button></div>
+        <div class="badge-peran"><span class="bp-left"><i class="bp-dot" aria-hidden="true"></i>Masuk sebagai <strong id="peran-terpilih">Operator</strong></span><button type="button" id="btn-ganti" class="link-ganti">Ganti peran</button></div>
         <div class="fld"><label for="email">Email</label>
           <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="email" required></div>
         <div class="fld"><label for="password">Password</label>

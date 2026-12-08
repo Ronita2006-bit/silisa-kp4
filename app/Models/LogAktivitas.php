@@ -24,7 +24,7 @@ class LogAktivitas extends Model
     {
         static::create([
             'user_id' => auth()->id(),
-            'aksi'    => $aksi,
+            'aksi' => mb_substr($aksi, 0, 255),
         ]);
     }
 }

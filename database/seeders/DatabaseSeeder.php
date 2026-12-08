@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\JenisLimbah;
 use Illuminate\Database\Seeder;
 
-class JenisLimbahSeeder extends Seeder
+class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
