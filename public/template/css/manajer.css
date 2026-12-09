@@ -1,0 +1,173 @@
+.sl {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    display: grid;
+    gap: 24px;
+}
+
+/* Grid Kartu Ringkasan */
+.sl-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.sl-stats.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+.sl-stats .st {
+    grid-column: auto;
+}
+.sl-stats .st .num {
+    font-size: 42px;
+}
+.sl-stats .st .num.rp {
+    font-size: clamp(22px, 2vw, 30px);
+}
+.sl-stats .st .v em {
+    font-size: 18px;
+}
+
+/* Header & Tombol Aksi */
+.sl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.sl-head h2 {
+    font-size: 24px;
+    margin: 0;
+    line-height: 1.2;
+}
+.sl-head small {
+    color: var(--mut);
+    font-size: 13px;
+}
+.sl-aksi {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.sl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 99px;
+    background: #3d2413;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1.5px solid #3d2413;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.sl-btn:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+.sl-btn.garis {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+}
+.sl-btn.garis:hover {
+    background: var(--soft);
+    color: var(--ink);
+}
+
+/* Tabel & Footer Rekap */
+.sl-card table {
+    min-width: 680px;
+}
+.sl-card td,
+.sl-card th {
+    padding: 12px 10px;
+}
+.sl-card th {
+    border-radius: 0;
+}
+.sl-card tfoot th,
+.sl-card tfoot td {
+    background: var(--soft);
+    font-weight: 700;
+    border-top: 1.5px solid var(--line);
+    color: var(--ink);
+}
+.sl-empty {
+    color: var(--mut);
+    padding: 18px 10px;
+    text-align: center;
+}
+
+/* Meter Kapasitas & Badge Status Stok */
+.sl-meter {
+    width: 160px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--line);
+    overflow: hidden;
+}
+.sl-meter span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+.sl-note {
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 4px;
+}
+.t-hijau .sl-meter span {
+    background: #1f5c45;
+}
+.t-kuning .sl-meter span {
+    background: #d9a400;
+}
+.t-merah .sl-meter span {
+    background: #d6453a;
+}
+.pill.warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+:root[data-theme="dark"] .pill.warn {
+    background: #451a03;
+    color: #fbbf24;
+}
+
+/* Responsif & Mode Cetak PDF */
+@media (max-width: 1100px) {
+    .sl-stats,
+    .sl-stats.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .sl-stats,
+    .sl-stats.cols-4 {
+        grid-template-columns: 1fr;
+    }
+}
+@media print {
+    aside,
+    .top,
+    .deco,
+    .sl-aksi {
+        display: none !important;
+    }
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .sl {
+        margin-top: 0;
+    }
+}

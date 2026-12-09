@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', 'SiLiSa')</title>
-<link rel="icon" href="{{ asset('template/favicon.ico') }}">
+<link rel="icon" type="image/png" href="{{ asset('template/img/Logo.png') }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{{ asset('template/css/operator.css') }}">
+@stack('styles')
 <style>
   /* Submenu dropdown (Data Master) */
   nav a.grp .chev{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
@@ -42,12 +43,6 @@
 @php
     $peran = auth()->user()->peran ?? null;
 
-    /*
-     | Format item menu: [label, ikon, [nama route...], [anak menu (opsional)]]
-     | Anak menu: [label, [nama route...]]
-     | Nama route dicoba berurutan; pakai yang pertama yang ada.
-     | Sesuaikan nama route di bawah dengan routes/web.php kamu.
-     */
     if ($peran === 'admin') {
         $nav = [
             ['Dashboard Admin', 'home', ['admin.dashboard', 'admin.dashboard.index']],
@@ -148,5 +143,6 @@
     });
   });
 </script>
+@stack('scripts')
 </body>
 </html>
