@@ -15,6 +15,21 @@
     .la-btn:hover { opacity:.92; color:#fff; }
     .la-reset { background:transparent; color:var(--ink); border:1px solid var(--line); }
     .la-reset:hover { background:var(--soft); color:var(--ink); }
+
+    /* Paginasi */
+    .la-pg { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:18px 30px; }
+    .pg-info { margin:0; font-size:13px; opacity:.75; }
+    .pg-list { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; }
+    .pg-list li { list-style:none; margin:0; padding:0; }
+    .pg-list li a, .pg-list li span {
+        display:inline-flex; align-items:center; justify-content:center;
+        min-width:38px; height:38px; padding:0 12px;
+        border:1px solid var(--line); border-radius:10px;
+        font-size:14px; font-weight:600; color:var(--ink); text-decoration:none;
+    }
+    .pg-list li a:hover { background:var(--soft); }
+    .pg-list li.active span { background:#3d2413; border-color:#3d2413; color:#fff; }
+    .pg-list li.disabled span { opacity:.4; }
 </style>
 
 <div class="hd">
@@ -74,6 +89,33 @@
             </tbody>
         </table>
     </div>
-    <div style="padding:18px 30px">{{ $log->links() }}</div>
+
+    @if ($log->hasPages())
+        @php $log->withQueryString(); @endphp
+        <div class="la-pg">
+            <p class="pg-info">Menampilkan {{ $log->firstItem() }}–{{ $log->lastItem() }} dari {{ $log->total() }} data</p>
+            <ul class="pg-list">
+                @if ($log->onFirstPage())
+                    <li class="disabled"><span>‹</span></li>
+                @else
+                    <li><a href="{{ $log->previousPageUrl() }}">‹</a></li>
+                @endif
+
+                @foreach ($log->getUrlRange(1, $log->lastPage()) as $page => $url)
+                    @if ($page == $log->currentPage())
+                        <li class="active"><span>{{ $page }}</span></li>
+                    @else
+                        <li><a href="{{ $url }}">{{ $page }}</a></li>
+                    @endif
+                @endforeach
+
+                @if ($log->hasMorePages())
+                    <li><a href="{{ $log->nextPageUrl() }}">›</a></li>
+                @else
+                    <li class="disabled"><span>›</span></li>
+                @endif
+            </ul>
+        </div>
+    @endif
 </section>
 @endsection
