@@ -34,9 +34,13 @@
 @endphp
 
 @if (session('sukses'))
-    <div style="margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#e8f3e6;color:#2f6b3a;font-weight:600">
-        ✓ {{ session('sukses') }}
-    </div>
+    <div class="op-alert ok" role="status">{{ session('sukses') }}</div>
+@endif
+@if (session('gagal'))
+    <div class="op-alert bad" role="alert">{{ session('gagal') }}</div>
+@endif
+@if ($errors->getBag('editPembeli')->any())
+    <div class="op-alert bad" role="alert">{{ $errors->getBag('editPembeli')->first() }}</div>
 @endif
 
 <div class="hd hd-aksi">
@@ -117,6 +121,7 @@
                         <th scope="col">NILAI TRANSAKSI</th>
                         <th scope="col">TERAKHIR BELI</th>
                         <th scope="col">PALING SERING</th>
+                        <th scope="col">AKSI</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -133,9 +138,25 @@
                             <td>{{ $rp($p['nilai']) }}</td>
                             <td>{{ $p['terakhir'] ? $tgl($p['terakhir']) : '-' }}</td>
                             <td>@if ($p['favorit'])<span class="pill byr-tag">{{ $p['favorit'] }}</span>@else - @endif</td>
+                            <td>
+                                <div class="op-aksi">
+                                    <button type="button"
+                                            class="op-act"
+                                            data-modal-buka="modalEditPembeli"
+                                            data-action="{{ route('pembeli.update', $p['id']) }}"
+                                            data-nama="{{ $p['nama'] }}"
+                                            data-kontak="{{ $p['raw_kontak'] ?? '' }}"><svg class="i"><use href="#ed"/></svg> Edit</button>
+                                    <form method="POST" action="{{ route('pembeli.destroy', $p['id']) }}"
+                                          onsubmit="return confirm('Hapus pembeli {{ $p['nama'] }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="op-act del"><svg class="i"><use href="#tr"/></svg> Hapus</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" style="text-align:center;padding:24px">Belum ada pembeli. Klik "Tambah pembeli" untuk menambahkan.</td></tr>
+                        <tr><td colspan="7" style="text-align:center;padding:24px">Belum ada pembeli. Klik "Tambah pembeli" untuk menambahkan.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -168,6 +189,30 @@
                 </div>
             </div>
             <button type="submit" class="op-btn">Simpan pembeli <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+    </div>
+<dialog id="modalEditPembeli" class="op-card op-modal" aria-labelledby="judulEditPembeli">
+    <div class="op-modal-body">
+        <button type="button" class="op-modal-x" data-modal-tutup aria-label="Tutup">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <h2 id="judulEditPembeli">Edit pembeli</h2>
+        <p class="sub">Perbarui nama atau kontak pembeli, lalu simpan.</p>
+
+        <form method="POST" action="#">
+            @csrf
+            @method('PUT')
+            <div class="op-modal-fields">
+                <div>
+                    <label for="edit-nama-pembeli">Nama</label>
+                    <input type="text" id="edit-nama-pembeli" name="nama" data-field="nama" required>
+                </div>
+                <div>
+                    <label for="edit-kontak-pembeli">Kontak</label>
+                    <input type="text" id="edit-kontak-pembeli" name="kontak" data-field="kontak" inputmode="tel">
+                </div>
+            </div>
+            <button type="submit" class="op-btn">Simpan perubahan <svg class="i"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
     </div>
 </dialog>

@@ -96,34 +96,48 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 20px;
-    border-radius: 99px;
-    background: #3d2413;
-    color: #fff;
+    padding: 12px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f4a94c, #e07b2a);
+    color: #3a1d05;
     font: inherit;
     font-weight: 700;
     font-size: 14px;
     text-decoration: none;
-    border: 1.5px solid #3d2413;
+    border: 0;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 10px 20px -10px rgba(224, 123, 42, .8);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.sl-btn svg.i {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.1;
 }
 .sl-btn:hover {
     transform: translateY(-2px);
-    color: #fff;
+    box-shadow: 0 14px 24px -10px rgba(224, 123, 42, .95);
+    color: #3a1d05;
+}
+.sl-btn:active {
+    transform: scale(.97);
 }
 .sl-btn.garis {
-    background: transparent;
+    background: var(--card);
     color: var(--ink);
-    border-color: var(--line);
+    border: 1.5px solid var(--line);
+    box-shadow: none;
 }
 .sl-btn.garis:hover {
     background: var(--soft);
+    border-color: var(--acc2);
+    box-shadow: none;
     color: var(--ink);
 }
 .sl-btn.sm {
-    padding: 8px 14px;
+    padding: 9px 16px;
     font-size: 13px;
+    border-radius: 12px;
 }
 
 /* Tabel & Footer Rekap */

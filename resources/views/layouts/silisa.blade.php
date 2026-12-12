@@ -29,6 +29,8 @@
 <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3zM9 21v-7h6v7"/></symbol>
 <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6M4 11.500v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/></symbol>
 <symbol id="hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7.500V12l3 2"/></symbol>
+<symbol id="ed" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="tr" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
 </defs></svg>
 
 @php

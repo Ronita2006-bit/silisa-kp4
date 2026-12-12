@@ -34,6 +34,7 @@ class LogAktivitasTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.log-aktivitas.index'))
             ->assertOk()
+            ->assertSee('WIB')
             ->assertSee('Menambahkan jenis limbah: Cangkang')
             ->assertSee('Mencatat limbah Cangkang sebanyak 5 ton');
 

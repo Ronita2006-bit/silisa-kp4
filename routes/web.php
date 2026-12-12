@@ -1,17 +1,19 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\JenisLimbahController;
-use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\CatatLimbahController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ManajerStokController;
-use App\Http\Controllers\ManajerDetailController;
+use App\Http\Controllers\JenisLimbahController;
+use App\Http\Controllers\KelolaAkunController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\ManajerDetailController;
+use App\Http\Controllers\ManajerStokController;
 use App\Http\Controllers\PembeliController;
+use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\PenjualanController;
-use App\Http\Controllers\AdminDashboardController;
+use App\Http\Middleware\PastikanAdmin;
+use Illuminate\Support\Facades\Route;
 
 // Hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -29,12 +31,18 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:operator')->group(function () {
         Route::get('/catat-limbah', [CatatLimbahController::class, 'index'])->name('catat-limbah');
         Route::post('/catat-limbah/limbah', [CatatLimbahController::class, 'simpanLimbah'])->name('catat-limbah.limbah');
+        Route::put('/catat-limbah/limbah/{limbahHarian}', [CatatLimbahController::class, 'updateLimbah'])->name('catat-limbah.limbah.update');
+        Route::delete('/catat-limbah/limbah/{limbahHarian}', [CatatLimbahController::class, 'hapusLimbah'])->name('catat-limbah.limbah.destroy');
         Route::post('/catat-limbah/tbs', [CatatLimbahController::class, 'simpanTbs'])->name('catat-limbah.tbs');
         Route::get('/penjualan-keluar', [PenjualanController::class, 'index'])->name('penjualan-keluar');
         Route::post('/penjualan-keluar', [PenjualanController::class, 'store'])->name('penjualan.store');
+        Route::put('/penjualan-keluar/{penjualan}', [PenjualanController::class, 'update'])->name('penjualan.update');
+        Route::delete('/penjualan-keluar/{penjualan}', [PenjualanController::class, 'destroy'])->name('penjualan.destroy');
         Route::get('/stok', fn () => view('operator.stok'))->name('stok');
         Route::get('/pembeli', [PembeliController::class, 'index'])->name('pembeli');
         Route::post('/pembeli', [PembeliController::class, 'store'])->name('pembeli.store');
+        Route::put('/pembeli/{pembeli}', [PembeliController::class, 'update'])->name('pembeli.update');
+        Route::delete('/pembeli/{pembeli}', [PembeliController::class, 'destroy'])->name('pembeli.destroy');
     });
 
     // Khusus Manajer
@@ -63,11 +71,11 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::middleware(['auth', \App\Http\Middleware\PastikanAdmin::class])
+Route::middleware(['auth', PastikanAdmin::class])
     ->prefix('admin/kelola-akun')
     ->name('admin.kelola-akun.')
     ->group(function () {
-        Route::get('/', [\App\Http\Controllers\KelolaAkunController::class, 'index'])->name('index');
-        Route::post('/', [\App\Http\Controllers\KelolaAkunController::class, 'store'])->name('store');
-        Route::patch('/{user}/status', [\App\Http\Controllers\KelolaAkunController::class, 'ubahStatus'])->name('status');
+        Route::get('/', [KelolaAkunController::class, 'index'])->name('index');
+        Route::post('/', [KelolaAkunController::class, 'store'])->name('store');
+        Route::patch('/{user}/status', [KelolaAkunController::class, 'ubahStatus'])->name('status');
     });

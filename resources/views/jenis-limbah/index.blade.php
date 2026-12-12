@@ -50,12 +50,12 @@
                         <td><span class="pill {{ $item->aktif ? 'ok' : 'bad' }}">{{ $item->aktif ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td>
                             <div class="jl-aksi">
-                                <a class="jl-edit" href="{{ route('jenis-limbah.edit', $item) }}">Edit</a>
-                                <form action="{{ route('jenis-limbah.destroy', $item) }}" method="POST" style="display:inline"
+                                <a class="jl-edit" href="{{ route('jenis-limbah.edit', $item) }}"><svg class="i"><use href="#ed"/></svg> Edit</a>
+                                <form action="{{ route('jenis-limbah.destroy', $item) }}" method="POST"
                                       onsubmit="return confirm('Hapus {{ $item->nama }}?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="jl-edit jl-del">Hapus</button>
+                                    <button type="submit" class="jl-edit jl-del"><svg class="i"><use href="#tr"/></svg> Hapus</button>
                                 </form>
                             </div>
                         </td>

@@ -191,8 +191,25 @@ bind('#fTbs', 'tbs', v => {
 $$('[data-modal-buka]').forEach(b => b.addEventListener('click', () => {
   const m = $('#' + b.dataset.modalBuka);
   if (!m) return;
+
+  const form = $('form', m);
+  if (form && b.dataset.action) {
+    form.action = b.dataset.action;
+    Object.entries(b.dataset).forEach(([key, val]) => {
+      if (key === 'modalBuka' || key === 'action') return;
+      const input = form.querySelector(`[data-field="${key}"]`);
+      if (input) input.value = val;
+    });
+    const editTotal = $('#edit-total-jual', m);
+    if (editTotal) {
+      const jml = parseFloat($('[data-field="jumlah"]', form)?.value) || 0;
+      const hrg = parseInt($('[data-field="harga"]', form)?.value, 10) || 0;
+      editTotal.textContent = 'Rp ' + Math.round(jml * hrg).toLocaleString('id-ID');
+    }
+  }
+
   m.showModal();
-  const f = $('input, select, textarea', m);
+  const f = $('input:not([type="hidden"]), select, textarea', m);
   if (f) f.focus();
 }));
 $$('dialog.op-modal').forEach(m => {
@@ -276,4 +293,21 @@ document.querySelectorAll('nav a[data-toggle]').forEach(function (btn) {
   harga.addEventListener('input', hitung);
 
   gantiJenis(!harga.value);
+})();
+
+/* ---------- Hitung total modal edit penjualan ---------- */
+(function () {
+  const modal = $('#modalEditPenjualan');
+  if (!modal) return;
+  const jumlah = $('#edit-jumlah-jual', modal);
+  const harga = $('#edit-harga-jual', modal);
+  const total = $('#edit-total-jual', modal);
+  if (!jumlah || !harga || !total) return;
+
+  const hitung = () => {
+    total.textContent = 'Rp ' + Math.round((parseFloat(jumlah.value) || 0) * (parseInt(harga.value, 10) || 0)).toLocaleString('id-ID');
+  };
+
+  jumlah.addEventListener('input', hitung);
+  harga.addEventListener('input', hitung);
 })();

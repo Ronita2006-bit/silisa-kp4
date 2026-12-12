@@ -48,31 +48,46 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 20px;
-    border-radius: 99px;
-    background: #3d2413;
-    color: #fff;
+    padding: 12px 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f4a94c, #e07b2a);
+    color: #3a1d05;
     font-weight: 700;
     font-size: 14px;
     text-decoration: none;
-    transition: transform .2s;
+    box-shadow: 0 10px 20px -10px rgba(224, 123, 42, .8);
+    transition: transform .2s, box-shadow .2s;
 }
 .ad-btn:hover {
     transform: translateY(-2px);
-    color: #fff;
+    box-shadow: 0 14px 24px -10px rgba(224, 123, 42, .95);
+    color: #3a1d05;
+}
+.ad-btn:active {
+    transform: scale(.97);
 }
 .ad-edit {
-    display: inline-block;
-    padding: 4px 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border: 1px solid rgba(232, 137, 43, .28);
+    border-radius: 10px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brn);
+    background: var(--soft);
     text-decoration: none;
+    white-space: nowrap;
+    transition: transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
 }
 .ad-edit:hover {
-    background: var(--soft);
+    background: linear-gradient(135deg, #f4a94c, #e07b2a);
+    color: #3a1d05;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(224, 123, 42, .65);
 }
 .ad-card table {
     min-width: 0;
@@ -134,33 +149,50 @@
     color: var(--badt);
 }
 .ka-act {
-    display: inline-block;
-    padding: 4px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
     color: var(--ink);
-    background: transparent;
+    background: var(--soft);
     font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
+    transition: transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
 }
 .ka-act:hover {
     background: var(--soft);
+    transform: translateY(-1px);
+}
+.ka-act:active {
+    transform: scale(.97);
 }
 .ka-act.off {
-    border-color: rgba(192, 65, 44, .3);
+    background: var(--bad);
+    border-color: rgba(192, 65, 44, .22);
     color: var(--badt);
 }
 .ka-act.off:hover {
-    background: var(--bad);
+    background: #c0412c;
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(192, 65, 44, .55);
 }
 .ka-act.on {
-    border-color: rgba(47, 90, 28, .3);
+    background: var(--ok);
+    border-color: rgba(47, 90, 28, .22);
     color: var(--okt);
 }
 .ka-act.on:hover {
-    background: var(--ok);
+    background: #2f5a1c;
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(47, 90, 28, .5);
 }
 .ka-modal-fields {
     display: grid;
@@ -179,30 +211,56 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+.jl-aksi form {
+    display: inline-flex;
+    margin: 0;
 }
 .jl-edit {
-    display: inline-block;
-    padding: 4px 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border: 1px solid rgba(232, 137, 43, .28);
+    border-radius: 10px;
     font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brn);
     text-decoration: none;
-    background: transparent;
+    background: var(--soft);
     font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
+    transition: transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
+}
+.jl-edit svg.i {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.1;
 }
 .jl-edit:hover {
-    background: var(--soft);
+    background: linear-gradient(135deg, #f4a94c, #e07b2a);
+    color: #3a1d05;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(224, 123, 42, .65);
+}
+.jl-edit:active {
+    transform: scale(.97);
 }
 .jl-del {
-    border-color: rgba(192, 65, 44, .3);
+    background: var(--bad);
+    border-color: rgba(192, 65, 44, .22);
     color: var(--badt);
 }
 .jl-del:hover {
-    background: var(--bad);
+    background: #c0412c;
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 14px -6px rgba(192, 65, 44, .55);
 }
 
 /* Log Aktivitas */
@@ -242,28 +300,38 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     padding: 10px 18px;
     border: 0;
     border-radius: 12px;
-    background: #3d2413;
-    color: #fff;
+    background: linear-gradient(135deg, #f4a94c, #e07b2a);
+    color: #3a1d05;
     font: inherit;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
+    box-shadow: 0 8px 18px -10px rgba(224, 123, 42, .85);
+    transition: transform .18s, box-shadow .18s;
 }
 .la-btn:hover {
-    opacity: .92;
-    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px -10px rgba(224, 123, 42, 1);
+    color: #3a1d05;
+}
+.la-btn:active {
+    transform: scale(.97);
 }
 .la-reset {
-    background: transparent;
+    background: var(--card);
     color: var(--ink);
     border: 1px solid var(--line);
+    box-shadow: none;
 }
 .la-reset:hover {
     background: var(--soft);
+    border-color: var(--acc2);
+    box-shadow: none;
     color: var(--ink);
 }
 

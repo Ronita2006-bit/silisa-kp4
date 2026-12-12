@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\LogAktivitas;
 use App\Models\Pembeli;
 use App\Models\Penjualan;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -17,6 +18,7 @@ class PembeliController extends Controller
             'id' => $p->id,
             'nama' => $p->nama,
             'kontak' => $p->kontak ?: '-',
+            'raw_kontak' => $p->kontak ?? '',
         ])->all();
 
         $penjualan = Penjualan::with(['pembeli', 'jenisLimbah'])
@@ -36,7 +38,7 @@ class PembeliController extends Controller
         return view('operator.pembeli', compact('pembeli', 'penjualan'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:100'],
@@ -47,6 +49,34 @@ class PembeliController extends Controller
 
         LogAktivitas::catat("Menambahkan pembeli: {$data['nama']}");
 
-        return redirect('/pembeli')->with('sukses', 'Pembeli '.$data['nama'].' berhasil ditambahkan.');
+        return redirect()->route('pembeli')->with('sukses', 'Pembeli '.$data['nama'].' berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, Pembeli $pembeli): RedirectResponse
+    {
+        $data = $request->validateWithBag('editPembeli', [
+            'nama' => ['required', 'string', 'max:100'],
+            'kontak' => ['nullable', 'string', 'max:30'],
+        ]);
+
+        $pembeli->update($data);
+
+        LogAktivitas::catat("Memperbarui pembeli: {$pembeli->nama}");
+
+        return redirect()->route('pembeli')->with('sukses', "Pembeli {$pembeli->nama} berhasil diperbarui.");
+    }
+
+    public function destroy(Pembeli $pembeli): RedirectResponse
+    {
+        if ($pembeli->penjualan()->exists()) {
+            return redirect()->route('pembeli')->with('gagal', "Pembeli {$pembeli->nama} tidak dapat dihapus karena sudah memiliki transaksi penjualan.");
+        }
+
+        $nama = $pembeli->nama;
+        $pembeli->delete();
+
+        LogAktivitas::catat("Menghapus pembeli: {$nama}");
+
+        return redirect()->route('pembeli')->with('sukses', "Pembeli {$nama} berhasil dihapus.");
     }
 }

@@ -445,3 +445,30 @@ nav .sub a.on { opacity: 1; }
 .stk-komposisi .baris { display: grid; grid-template-columns: 120px 1fr 70px; gap: 12px; align-items: center; font-size: .92rem; }
 .stk-komposisi .baris b { text-align: right; font-weight: 600; }
 .stk-komposisi .stk-fill { background: var(--w, #c48a52); }
+
+/* 15. Aksi CRUD tabel & error alert operator ------------------------------- */
+.pill { white-space: nowrap; }
+.op-alert.bad { background: var(--bad); color: var(--badt); }
+.op-aksi { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+.op-aksi form { display: inline-flex; margin: 0; }
+.op-act {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border: 1px solid rgba(232, 137, 43, .28); border-radius: 10px;
+  font-size: 13px; font-weight: 700; line-height: 1.2; color: var(--brn);
+  text-decoration: none; background: var(--soft); font-family: inherit; cursor: pointer;
+  white-space: nowrap; transition: transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
+}
+.op-act svg.i { width: 14px; height: 14px; stroke-width: 2.1; }
+.op-act:hover {
+  background: linear-gradient(135deg, #f4a94c, #e07b2a); color: #3a1d05; border-color: transparent;
+  transform: translateY(-1px); box-shadow: 0 6px 14px -6px rgba(224, 123, 42, .65);
+}
+.op-act:active { transform: scale(.97); }
+.op-act.del { background: var(--bad); border-color: rgba(192, 65, 44, .22); color: var(--badt); }
+.op-act.del:hover {
+  background: #c0412c; color: #fff; border-color: transparent;
+  box-shadow: 0 6px 14px -6px rgba(192, 65, 44, .55);
+}
+.op-modal-fields { display: grid; gap: 16px; margin-bottom: 22px; }
+.op-modal-fields select { margin-bottom: 0; }
+.op-modal-fields .op-error { margin: 6px 0 0; }

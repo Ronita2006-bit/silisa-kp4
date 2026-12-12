@@ -86,7 +86,7 @@
         </ul>
     </section>
 
-    <section class="op-card wd" style="--d:6">
+    <section class="op-card wd full" style="--d:6">
         <div class="hh"><h2>Rincian stok per jenis</h2><p class="sub" style="margin:0">Dihasilkan, terjual, dan kapasitas tiap jenis limbah.</p></div>
         <div class="tw" tabindex="0" role="region" aria-label="Stok limbah">
             <table>

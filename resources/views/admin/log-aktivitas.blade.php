@@ -54,7 +54,7 @@
             <tbody>
                 @forelse ($log as $l)
                     <tr>
-                        <td>{{ $l->created_at->format('d/m/Y H:i') }}</td>
+                        <td>{{ $l->created_at->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</td>
                         <td>{{ $l->user->name ?? 'Sistem' }}</td>
                         <td>{{ ucfirst($l->user->peran ?? '-') }}</td>
                         <td>{{ $l->aksi }}</td>

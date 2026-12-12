@@ -5,14 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\JenisLimbah;
 use App\Models\LimbahHarian;
 use App\Models\LogAktivitas;
+use App\Models\Penjualan;
 use App\Models\TbsHarian;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CatatLimbahController extends Controller
 {
     private const NAMA_TKKS = 'Tandan Kosong (TKKS)';
 
-    private const BATAS_WAJAR = 10;            // selisih di atas 10% = "Periksa data"
+    private const BATAS_WAJAR = 10; // selisih di atas 10% = "Periksa data"
 
     private const PESAN = [
         'required' => ':attribute wajib diisi.',
@@ -30,7 +33,7 @@ class CatatLimbahController extends Controller
         'jumlah_tbs' => 'Jumlah TBS',
     ];
 
-    public function index()
+    public function index(): View
     {
         $jenisLimbah = JenisLimbah::where('aktif', true)->orderBy('nama')->get();
 
@@ -77,15 +80,22 @@ class CatatLimbahController extends Controller
                 'jumlah' => (float) $x->jumlah,
             ]);
 
+        $riwayatLimbah = LimbahHarian::with('jenisLimbah')
+            ->orderByDesc('tanggal')
+            ->orderByDesc('id')
+            ->take(15)
+            ->get();
+
         return view('operator.catat-limbah', [
             'jenisLimbah' => $jenisLimbah,
             'rekap' => $rekap,
             'tkksAda' => (bool) $tkks,
             'riwayatHariIni' => $riwayatHariIni,
+            'riwayatLimbah' => $riwayatLimbah,
         ]);
     }
 
-    public function simpanLimbah(Request $request)
+    public function simpanLimbah(Request $request): RedirectResponse
     {
         $data = $request->validateWithBag('limbah', [
             'tgl_limbah' => ['required', 'date'],
@@ -107,7 +117,64 @@ class CatatLimbahController extends Controller
         return redirect()->route('catat-limbah')->with('sukses', 'Limbah dihasilkan berhasil disimpan.');
     }
 
-    public function simpanTbs(Request $request)
+    public function updateLimbah(Request $request, LimbahHarian $limbahHarian): RedirectResponse
+    {
+        $data = $request->validateWithBag('editLimbah', [
+            'tgl_limbah' => ['required', 'date'],
+            'jenis_limbah_id' => ['required', 'exists:jenis_limbah,id'],
+            'jumlah' => ['required', 'numeric', 'gt:0'],
+        ], self::PESAN, self::NAMA_KOLOM);
+
+        $jenisLama = (int) $limbahHarian->jenis_limbah_id;
+        $jenisBaru = (int) $data['jenis_limbah_id'];
+        $jumlahLama = (float) $limbahHarian->jumlah;
+        $jumlahBaru = (float) $data['jumlah'];
+
+        // Pastikan perubahan tidak membuat stok tersisa negatif terhadap penjualan yang sudah ada
+        if ($jenisLama === $jenisBaru) {
+            $stokSetelah = $this->stokTersedia($jenisLama) - $jumlahLama + $jumlahBaru;
+        } else {
+            $stokSetelah = $this->stokTersedia($jenisLama) - $jumlahLama;
+        }
+
+        if ($stokSetelah < 0) {
+            return redirect()->route('catat-limbah')->with('gagal', 'Catatan limbah tidak dapat diubah karena sebagian stok sudah terjual.');
+        }
+
+        $limbahHarian->update([
+            'tanggal' => $data['tgl_limbah'],
+            'jenis_limbah_id' => $jenisBaru,
+            'jumlah' => $jumlahBaru,
+        ]);
+
+        $jenis = JenisLimbah::find($jenisBaru);
+        $namaJenis = $jenis?->nama ?? 'Limbah';
+        $satuan = $jenis?->satuan ?? 'ton';
+        LogAktivitas::catat("Memperbarui catatan limbah {$namaJenis} menjadi {$jumlahBaru} {$satuan}");
+
+        return redirect()->route('catat-limbah')->with('sukses', 'Catatan limbah berhasil diperbarui.');
+    }
+
+    public function hapusLimbah(LimbahHarian $limbahHarian): RedirectResponse
+    {
+        $stokSetelah = $this->stokTersedia((int) $limbahHarian->jenis_limbah_id) - (float) $limbahHarian->jumlah;
+
+        if ($stokSetelah < 0) {
+            return redirect()->route('catat-limbah')->with('gagal', 'Catatan limbah tidak dapat dihapus karena sebagian stok sudah terjual.');
+        }
+
+        $namaJenis = $limbahHarian->jenisLimbah->nama ?? 'Limbah';
+        $jumlah = (float) $limbahHarian->jumlah;
+        $satuan = $limbahHarian->jenisLimbah->satuan ?? 'ton';
+
+        $limbahHarian->delete();
+
+        LogAktivitas::catat("Menghapus catatan limbah {$namaJenis} ({$jumlah} {$satuan})");
+
+        return redirect()->route('catat-limbah')->with('sukses', 'Catatan limbah berhasil dihapus.');
+    }
+
+    public function simpanTbs(Request $request): RedirectResponse
     {
         $data = $request->validateWithBag('tbs', [
             'tgl_tbs' => ['required', 'date'],
@@ -123,5 +190,13 @@ class CatatLimbahController extends Controller
         LogAktivitas::catat("Mencatat TBS diolah sebanyak {$data['jumlah_tbs']} ton");
 
         return redirect()->route('catat-limbah')->with('sukses', 'TBS yang diolah berhasil disimpan.');
+    }
+
+    private function stokTersedia(int $jenisId): float
+    {
+        $masuk = (float) LimbahHarian::where('jenis_limbah_id', $jenisId)->sum('jumlah');
+        $keluar = (float) Penjualan::where('jenis_limbah_id', $jenisId)->sum('jumlah');
+
+        return round($masuk - $keluar, 2);
     }
 }

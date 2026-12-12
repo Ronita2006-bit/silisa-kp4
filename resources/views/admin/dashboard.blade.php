@@ -75,7 +75,7 @@
                     <tbody>
                         @forelse ($logTerbaru as $l)
                             <tr>
-                                <td>{{ $l->created_at->format('H:i') }}</td>
+                                <td>{{ $l->created_at->timezone('Asia/Jakarta')->format('H:i') }} WIB</td>
                                 <td>
                                     {{ $l->user->name ?? 'Sistem' }}
                                     @if ($l->user && $l->user->peran !== 'admin')
