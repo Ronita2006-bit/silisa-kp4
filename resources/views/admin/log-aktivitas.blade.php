@@ -3,35 +3,11 @@
 @section('title', 'Log Aktivitas · SiLiSa')
 @section('trail', 'Log Aktivitas')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('template/css/admin.css') }}">
+@endpush
+
 @section('content')
-<style>
-    .la-filter { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; padding:22px 30px; border-bottom:1px solid var(--line); }
-    .la-field { flex:1 1 180px; min-width:0; }
-    .la-field.cari { flex:2 1 240px; }
-    .la-filter label { margin-bottom:6px; font-size:13px; }
-    .la-filter input, .la-filter select { padding:10px 14px; margin:0; font-size:14px; border-radius:12px; }
-    .la-actions { display:flex; gap:8px; align-items:center; flex:none; }
-    .la-btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border:0; border-radius:12px; background:#3d2413; color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .la-btn:hover { opacity:.92; color:#fff; }
-    .la-reset { background:transparent; color:var(--ink); border:1px solid var(--line); }
-    .la-reset:hover { background:var(--soft); color:var(--ink); }
-
-    /* Paginasi */
-    .la-pg { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:18px 30px; }
-    .pg-info { margin:0; font-size:13px; opacity:.75; }
-    .pg-list { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; }
-    .pg-list li { list-style:none; margin:0; padding:0; }
-    .pg-list li a, .pg-list li span {
-        display:inline-flex; align-items:center; justify-content:center;
-        min-width:38px; height:38px; padding:0 12px;
-        border:1px solid var(--line); border-radius:10px;
-        font-size:14px; font-weight:600; color:var(--ink); text-decoration:none;
-    }
-    .pg-list li a:hover { background:var(--soft); }
-    .pg-list li.active span { background:#3d2413; border-color:#3d2413; color:#fff; }
-    .pg-list li.disabled span { opacity:.4; }
-</style>
-
 <div class="hd">
     <span class="eb">Audit Trail</span>
     <h1>Log Aktivitas</h1>

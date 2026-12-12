@@ -19,13 +19,54 @@
     grid-column: auto;
 }
 .sl-stats .st .num {
-    font-size: 42px;
+    font-size: 40px;
 }
 .sl-stats .st .num.rp {
-    font-size: clamp(22px, 2vw, 30px);
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
 }
 .sl-stats .st .v em {
-    font-size: 18px;
+    font-size: 17px;
+}
+
+/* Split Layout */
+.sl-split {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Filter Periode */
+.sl-filter {
+    padding: 20px 26px;
+}
+.sl-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+}
+.sl-filter-field {
+    flex: 1 1 170px;
+    min-width: 0;
+}
+.sl-filter-field label {
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+.sl-filter-field input {
+    padding: 10px 14px;
+    margin: 0;
+    font-size: 14px;
+    border-radius: 12px;
+}
+.sl-filter-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
 }
 
 /* Header & Tombol Aksi */
@@ -38,7 +79,7 @@
     margin-bottom: 18px;
 }
 .sl-head h2 {
-    font-size: 24px;
+    font-size: 22px;
     margin: 0;
     line-height: 1.2;
 }
@@ -65,7 +106,7 @@
     text-decoration: none;
     border: 1.5px solid #3d2413;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.2s, background 0.2s;
 }
 .sl-btn:hover {
     transform: translateY(-2px);
@@ -80,10 +121,20 @@
     background: var(--soft);
     color: var(--ink);
 }
+.sl-btn.sm {
+    padding: 8px 14px;
+    font-size: 13px;
+}
 
 /* Tabel & Footer Rekap */
+.sl-card {
+    min-width: 0;
+}
 .sl-card table {
-    min-width: 680px;
+    min-width: 640px;
+}
+.sl-card.compact table {
+    min-width: 0;
 }
 .sl-card td,
 .sl-card th {
@@ -105,6 +156,80 @@
     text-align: center;
 }
 
+/* Komposisi Stok & Peringatan */
+.sl-bars {
+    display: grid;
+    gap: 15px;
+}
+.sl-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.sl-bar-top span {
+    font-weight: 600;
+}
+.sl-bar-top small {
+    color: var(--mut);
+    font-size: 12px;
+}
+.sl-alerts {
+    display: grid;
+    gap: 10px;
+}
+.sl-alert-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--in);
+    border: 1px solid var(--line);
+}
+.sl-alert-item.warn {
+    background: var(--bad);
+    border-color: transparent;
+}
+.sl-alert-item.ok {
+    background: var(--ok);
+    border-color: transparent;
+}
+.sl-alert-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+.sl-alert-item.warn .sl-alert-dot {
+    background: var(--badt);
+    color: var(--card);
+}
+.sl-alert-item.ok .sl-alert-dot {
+    background: var(--okt);
+    color: var(--card);
+}
+.sl-alert-item b {
+    display: block;
+    font-size: 14px;
+}
+.sl-alert-item.warn b {
+    color: var(--badt);
+}
+.sl-alert-item.ok b {
+    color: var(--okt);
+}
+.sl-alert-item small {
+    color: var(--mut);
+    font-size: 13px;
+}
+
 /* Meter Kapasitas & Badge Status Stok */
 .sl-meter {
     width: 160px;
@@ -118,7 +243,7 @@
     width: 0;
     height: 100%;
     border-radius: 99px;
-    transition: width 0.4s ease;
+    transition: width 0.5s ease;
 }
 .sl-note {
     font-size: 12px;
@@ -143,11 +268,88 @@
     color: #fbbf24;
 }
 
+/* Grafik Batang Halaman Detail */
+.sl-dt-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 220px;
+    padding: 24px 6px 0;
+}
+.sl-dt-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+.sl-dt-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 100%;
+    width: 100%;
+    justify-content: center;
+}
+.sl-dt-col {
+    width: 26px;
+    height: 0;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    min-height: 4px;
+    transition: height 0.6s ease;
+}
+.sl-dt-col.a {
+    background: var(--brn);
+}
+.sl-dt-col.b {
+    background: var(--acc);
+}
+.sl-dt-col span {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mut);
+    white-space: nowrap;
+}
+.sl-dt-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--mut);
+}
+.sl-dt-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--mut);
+    margin-top: 14px;
+}
+.sl-dt-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+}
+.sl-dt-legend i.a {
+    background: var(--brn);
+}
+.sl-dt-legend i.b {
+    background: var(--acc);
+}
+
 /* Responsif & Mode Cetak PDF */
 @media (max-width: 1100px) {
     .sl-stats,
     .sl-stats.cols-4 {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .sl-split {
+        grid-template-columns: 1fr;
     }
 }
 @media (max-width: 560px) {
@@ -160,7 +362,9 @@
     aside,
     .top,
     .deco,
-    .sl-aksi {
+    .sl-aksi,
+    .sl-filter,
+    .hd .op-btn {
         display: none !important;
     }
     main {

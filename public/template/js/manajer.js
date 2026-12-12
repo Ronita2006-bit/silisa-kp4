@@ -9,4 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const value = Math.min(parseFloat(bar.dataset.width) || 0, 100);
         bar.style.width = `${value}%`;
     });
+
+    // Animasi batang grafik di halaman Detail Manajer
+    document.querySelectorAll('.sl-dt-col[data-height]').forEach((col, index) => {
+        const value = Math.min(parseFloat(col.dataset.height) || 0, 85);
+        col.style.transitionDelay = `${index * 45}ms`;
+        requestAnimationFrame(() => {
+            col.style.height = `${value}%`;
+        });
+    });
 });

@@ -120,35 +120,4 @@
         </div>
     </section>
 </div>
-
-<script>
-(function () {
-  const jenis  = document.getElementById('jenis-jual');
-  const harga  = document.getElementById('harga-jual');
-  const jumlah = document.getElementById('jumlah-jual');
-  const info   = document.getElementById('info-stok');
-  const total  = document.getElementById('total-jual');
-
-  const rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-
-  function hitung() {
-    total.textContent = rupiah((parseFloat(jumlah.value) || 0) * (parseInt(harga.value) || 0));
-  }
-
-  function gantiJenis(isiHarga) {
-    const opt = jenis.options[jenis.selectedIndex];
-    if (!opt) return;
-    info.textContent = 'Stok tersedia: ' + (parseFloat(opt.dataset.stok) || 0).toLocaleString('id-ID') + ' ton';
-    if (isiHarga) harga.value = opt.dataset.harga;
-    hitung();
-  }
-
-  jenis.addEventListener('change', () => gantiJenis(true));
-  jumlah.addEventListener('input', hitung);
-  harga.addEventListener('input', hitung);
-
-  // Saat halaman dibuka, isi harga otomatis hanya kalau masih kosong
-  gantiJenis(!harga.value);
-})();
-</script>
 @endsection

@@ -428,3 +428,20 @@ select.sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hid
 .op-alert.ok{background:var(--ok);color:var(--okt)}
 .op-alert.warn{background:var(--soft);color:var(--brn)}
 .op-error{color:var(--badt);font-size:13px;font-weight:600;margin:-14px 0 16px}
+
+/* 14. Submenu dropdown sidebar & halaman Stok Operator -------------------- */
+nav a.grp .chev { margin-left: auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
+nav a.grp[aria-expanded="false"] .chev { transform: rotate(180deg); }
+nav .sub { margin: .15rem 0 .4rem 1.7rem; padding-left: .8rem; border-left: 1px solid rgba(255, 255, 255, .16); }
+nav .sub[hidden] { display: none; }
+nav .sub a { font-size: .88em; opacity: .85; padding: .45rem .7rem; }
+nav .sub a.on { opacity: 1; }
+
+.stk-track { height: 8px; border-radius: 99px; background: rgba(140, 106, 86, .18); overflow: hidden; min-width: 120px; }
+.stk-fill { display: block; height: 100%; border-radius: 99px; background: #3f8f5b; }
+.stk-fill.warn { background: #e2a52f; }
+.stk-warn { background: #fbecc8; color: #8a5a00; }
+.stk-komposisi { display: grid; gap: 16px; margin-top: 18px; }
+.stk-komposisi .baris { display: grid; grid-template-columns: 120px 1fr 70px; gap: 12px; align-items: center; font-size: .92rem; }
+.stk-komposisi .baris b { text-align: right; font-weight: 600; }
+.stk-komposisi .stk-fill { background: var(--w, #c48a52); }

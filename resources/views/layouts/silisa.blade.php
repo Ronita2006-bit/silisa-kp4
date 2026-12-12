@@ -10,15 +10,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{{ asset('template/css/operator.css') }}">
 @stack('styles')
-<style>
-  /* Submenu dropdown (Data Master) */
-  nav a.grp .chev{margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
-  nav a.grp[aria-expanded="false"] .chev{transform:rotate(180deg)}
-  nav .sub{margin:.15rem 0 .4rem 1.7rem;padding-left:.8rem;border-left:1px solid rgba(255,255,255,.16)}
-  nav .sub[hidden]{display:none}
-  nav .sub a{font-size:.88em;opacity:.85;padding:.45rem .7rem}
-  nav .sub a.on{opacity:1}
-</style>
 <script>try{var t=localStorage.getItem('silisa-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="{{ asset('template/js/operator.js') }}" defer></script>
 </head>
@@ -131,18 +122,6 @@
 </main>
 <div id="toast" role="status"></div>
 
-<script>
-  // Buka/tutup dropdown menu (Data Master)
-  document.querySelectorAll('nav a[data-toggle]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      var sub = document.getElementById(btn.dataset.toggle);
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      sub.hidden = open;
-    });
-  });
-</script>
 @stack('scripts')
 </body>
 </html>

@@ -235,3 +235,45 @@ if (DEMO) {
     toast('Halaman ' + a.dataset.t + ' belum ada di tampilan contoh');
   }));
 }
+
+/* ---------- Dropdown menu sidebar (Data Master) ---------- */
+document.querySelectorAll('nav a[data-toggle]').forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var sub = document.getElementById(btn.dataset.toggle);
+    if (!sub) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    sub.hidden = open;
+  });
+});
+
+/* ---------- Halaman Penjualan keluar ---------- */
+(function () {
+  const jenis = $('#jenis-jual');
+  const harga = $('#harga-jual');
+  const jumlah = $('#jumlah-jual');
+  const info = $('#info-stok');
+  const total = $('#total-jual');
+  if (!jenis || !harga || !jumlah || !info || !total) return;
+
+  const rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+
+  function hitung() {
+    total.textContent = rupiah((parseFloat(jumlah.value) || 0) * (parseInt(harga.value, 10) || 0));
+  }
+
+  function gantiJenis(isiHarga) {
+    const opt = jenis.options[jenis.selectedIndex];
+    if (!opt) return;
+    info.textContent = 'Stok tersedia: ' + (parseFloat(opt.dataset.stok) || 0).toLocaleString('id-ID') + ' ton';
+    if (isiHarga) harga.value = opt.dataset.harga;
+    hitung();
+  }
+
+  jenis.addEventListener('change', () => gantiJenis(true));
+  jumlah.addEventListener('input', hitung);
+  harga.addEventListener('input', hitung);
+
+  gantiJenis(!harga.value);
+})();

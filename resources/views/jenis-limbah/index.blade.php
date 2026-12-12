@@ -3,15 +3,11 @@
 @section('title', 'Jenis Limbah & Harga · SiLiSa')
 @section('trail', 'Jenis Limbah & Harga')
 
-@section('content')
-<style>
-    .jl-aksi { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .jl-edit { display:inline-block; padding:4px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; background:transparent; font-family:inherit; cursor:pointer; }
-    .jl-edit:hover { background:var(--soft); }
-    .jl-del { border-color:rgba(192,65,44,.3); color:var(--badt); }
-    .jl-del:hover { background:var(--bad); }
-</style>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('template/css/admin.css') }}">
+@endpush
 
+@section('content')
 <div class="hd hd-aksi">
     <div class="teks">
         <span class="eb">Data Master</span>

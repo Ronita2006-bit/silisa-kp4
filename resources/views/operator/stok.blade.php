@@ -30,17 +30,6 @@
     $perhatian = $data->where('penuh', true);
 @endphp
 
-<style>
-    .stk-track { height: 8px; border-radius: 99px; background: rgba(140, 106, 86, .18); overflow: hidden; min-width: 120px; }
-    .stk-fill { display: block; height: 100%; border-radius: 99px; background: #3f8f5b; }
-    .stk-fill.warn { background: #e2a52f; }
-    .stk-warn { background: #fbecc8; color: #8a5a00; }
-    .stk-komposisi { display: grid; gap: 16px; margin-top: 18px; }
-    .stk-komposisi .baris { display: grid; grid-template-columns: 120px 1fr 70px; gap: 12px; align-items: center; font-size: .92rem; }
-    .stk-komposisi .baris b { text-align: right; font-weight: 600; }
-    .stk-komposisi .stk-fill { background: var(--w, #c48a52); }
-</style>
-
 <div class="hd">
     <div class="eb">Operator</div>
     <h1>Stok limbah</h1>

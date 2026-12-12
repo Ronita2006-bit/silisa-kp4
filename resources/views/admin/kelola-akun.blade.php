@@ -3,20 +3,11 @@
 @section('title', 'Kelola Akun · SiLiSa')
 @section('trail', 'Kelola Akun')
 
-@section('content')
-<style>
-    .ka-alert-bad { background:var(--bad); color:var(--badt); }
-    .ka-act { display:inline-block; padding:4px 12px; border:1px solid var(--line); border-radius:8px; font-size:13px; font-weight:600; color:var(--ink); background:transparent; font-family:inherit; cursor:pointer; }
-    .ka-act:hover { background:var(--soft); }
-    .ka-act.off { border-color:rgba(192,65,44,.3); color:var(--badt); }
-    .ka-act.off:hover { background:var(--bad); }
-    .ka-act.on { border-color:rgba(47,90,28,.3); color:var(--okt); }
-    .ka-act.on:hover { background:var(--ok); }
-    .ka-modal-fields { display:grid; gap:16px; margin-bottom:22px; }
-    .ka-modal-fields select { margin-bottom:0; }
-    .ka-modal-fields .op-error { margin:6px 0 0; }
-</style>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('template/css/admin.css') }}">
+@endpush
 
+@section('content')
 <div class="hd hd-aksi">
     <div class="teks">
         <span class="eb">Manajemen Pengguna</span>
